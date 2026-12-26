@@ -1,0 +1,21 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+
+[client]
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#1D4ED8"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+linkColor = "#1D4ED8"
+borderColor = "#CBD5E1"
+baseRadius = "10px"
+buttonRadius = "8px"
+showWidgetBorder = true

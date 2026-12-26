@@ -1,2 +1,2 @@
-# Install the package from this checkout. Website dependencies begin in Phase 1.5.
 .
+streamlit==1.57.0
