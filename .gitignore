@@ -1,0 +1,36 @@
+# Local planning material (case-insensitive on Linux too)
+/[Dd][Oo][Cc][Ss]/
+/[Pp][Rr][Oo][Gg][Rr][Ee][Ss][Ss].[Mm][Dd]
+
+# Credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Python environments and generated output
+.venv*/
+.python/
+.tools/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+.ipynb_checkpoints/
+
+# Private inputs, local experiments and logs
+/data/raw/
+/data/processed/
+/mlruns/
+*.log
+*.duckdb*
+.vscode/
+.idea/
+.DS_Store
