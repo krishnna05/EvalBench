@@ -1,0 +1,2 @@
+# Offline prompt preparation. Public serving does not use this command.
+pyarrow==27.0.0

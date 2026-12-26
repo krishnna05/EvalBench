@@ -1,0 +1,19 @@
+prompt_id,family_id,split,task,prompt,reference
+ar-001,addition,train,arithmetic,What is 47 plus 28? Return only the integer.,75
+ar-002,addition,train,arithmetic,What is 136 plus 59? Return only the integer.,195
+ar-003,subtraction,validation,arithmetic,Subtract 37 from 120. Respond with the integer alone.,83
+ar-004,subtraction,validation,arithmetic,Subtract 58 from 213. Respond with the integer alone.,155
+ar-005,groups,test,arithmetic,There are 7 trays of 14 tiles each. How many tiles in total? Give only the number.,98
+ar-006,groups,test,arithmetic,There are 16 trays of 9 tiles each. How many tiles in total? Give only the number.,144
+ex-001,bin,train,extraction,Item = slate | Bin = B07 | Units = 24. Return only the bin code.,B07
+ex-002,bin,train,extraction,Item = chalk | Bin = D32 | Units = 18. Return only the bin code.,D32
+ex-003,route,validation,extraction,Route: Elm to Cedar via Pine. Output only the intermediate stop.,Pine
+ex-004,route,validation,extraction,Route: Birch to Maple via Ash. Output only the intermediate stop.,Ash
+ex-005,revision,test,extraction,The label changed from R04 to R09. Return only the new label.,R09
+ex-006,revision,test,extraction,The label changed from M13 to M02. Return only the new label.,M02
+cl-001,sentiment,train,classification,Review: The lamp works perfectly. Reply with only positive or negative.,positive
+cl-002,sentiment,train,classification,Review: The lamp broke immediately. Reply with only positive or negative.,negative
+cl-003,intent,validation,classification,Message: Please add a dark mode option. Reply with only feature or bug.,feature
+cl-004,intent,validation,classification,Message: The app crashes every time I save. Reply with only feature or bug.,bug
+cl-005,stock,test,classification,Stock is 8 units. Reorder below 8 units. Reply with only reorder or hold.,hold
+cl-006,stock,test,classification,Stock is 3 units. Reorder below 5 units. Reply with only reorder or hold.,reorder

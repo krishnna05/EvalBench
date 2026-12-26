@@ -2,3 +2,4 @@
 *.parquet binary
 *.png binary
 *.ico binary
+*.csv text eol=lf

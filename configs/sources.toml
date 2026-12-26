@@ -1,0 +1,11 @@
+# Only reviewed original examples are in scope. No third-party content or model outputs.
+[sources.pilot-v1]
+schema_version = 1
+origin = "Original synthetic examples written for EvalBench"
+license = "Project-authored examples. No external redistribution license declared."
+reviewed_on = 2026-12-26
+allow_offline = true
+publish_results = false
+publish_text = false
+rows = 18
+sha256 = "7a8c60e52f20ab85cb552eed0a36e9857f738083e21f103e51a0c660ccc791be"
