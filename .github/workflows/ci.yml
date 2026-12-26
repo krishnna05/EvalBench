@@ -27,7 +27,7 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
           python -m pip check
-          python -I -c "import inference_atlas as ia; print(ia.__version__)"
+          python -I -c "import evalbench; print(evalbench.__version__)"
       - name: Check offline dependency resolution
         run: python -m pip install --dry-run -r requirements-training.txt
       - name: Install development tools

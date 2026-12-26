@@ -1,8 +1,8 @@
-# InferenceAtlas
+# EvalBench
 
 **Benchmark models. Predict performance. Optimize decisions.**
 
-InferenceAtlas will help teams compare LLM quality, latency, reliability and cost for a specific workload. The planned Streamlit dashboard will query versioned Parquet snapshots with DuckDB and display Plotly charts. Benchmark collection and training run separately from public analytics.
+EvalBench will help teams compare LLM quality, latency, reliability and cost for a specific workload. The planned Streamlit dashboard will query versioned Parquet snapshots with DuckDB and display Plotly charts. Benchmark collection and training run separately from public analytics.
 
 ## Current status
 
@@ -31,7 +31,7 @@ source .venv/bin/activate
 ```sh
 python -m pip install -r requirements-dev.txt
 python -m pip check
-python -I -c "import inference_atlas as ia; print(ia.__version__)"
+python -I -c "import evalbench; print(evalbench.__version__)"
 python -m ruff check .
 python -m ruff format --check .
 python -m pytest -q
