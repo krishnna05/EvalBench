@@ -66,6 +66,31 @@ The scorer `pilot-exact-v1` strips outer whitespace. Arithmetic requires a singl
 
 The fixture uses artificial timestamps, answers and timings. Neither mode exports prompt, reference or response bodies. Operator-supplied settings can still contain sensitive information. Collection commit and pricing are unknown in the current run format. Checksums establish consistency only. Both modes prohibit publication.
 
+## Query a local snapshot
+
+Install `requirements.txt` and stage the fixture above. Use only trusted local snapshots that remain unchanged while open. The service verifies file sizes, checksums, scope and row counts against the manifest. A matching manifest cannot establish publication rights or authenticity.
+
+```python
+from pathlib import Path
+from evalbench.services.analytics import open_snapshot
+
+with open_snapshot(Path("data/processed/snapshots/fixture-v1")) as report:
+    selection = {"task": "extraction", "split": "test"}
+    summaries = report.summary(selection)
+    rows = report.page(selection, sort="elapsed_ms", limit=20, offset=0)
+    csv_text = report.export_csv(selection, summary=True)
+```
+
+Filters combine exact matches on run ID, provider, model, revision, source, task, split, family ID, prompt ID, status and error. Each summary covers one run. Filtering by outcome changes the denominator. Leave status and error unrestricted when measuring reliability.
+
+- Quality averages non-null scores across logical requests. Coverage divides scored rows by scheduled rows. Repetitions count individually.
+- Reliability divides successful requests by logical requests with at least one confirmed attempt. An interrupted reservation alone does not confirm issuance. Attempt counts include reservations. Timeout counts include retries.
+- Median and p95 use final successful attempt times in milliseconds. Undefined ratios and missing latencies remain null. No price or statistical significance is inferred.
+
+The synthetic example has 10 correct answers among 15 scored requests, 16 confirmed requests and 18 scheduled rows. Its artificial timings and scores describe only the fixture.
+
+Each session uses one DuckDB thread with a 128 MB database memory limit and no disk spill. Inputs are capped at 100 runs, 25 MiB combined Parquet size and one million rows per table. Pages contain at most 100 rows. CSV reports include snapshot identity, scope and filters. Exports reject empty selections or more than 1,000 rows or two million characters. Omit `summary=True` for observation details. Keep all exports local.
+
 ## Contract
 
 The input is a UTF-8 CSV with LF endings and a fixed header. The Parquet output prepends the registered source ID. All columns are non-null strings. The schema metadata records `prompts-v1` and offline scope.

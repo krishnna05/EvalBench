@@ -1,2 +1,2 @@
-# Offline prompt preparation. Public serving does not use this command.
+# Shared Parquet dependency for offline preparation and analytics.
 pyarrow==27.0.0
