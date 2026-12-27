@@ -24,3 +24,7 @@ jobs:
           python -m pip install . -r requirements-data.txt
           python -m evalbench.pipelines.prompts
           python -m evalbench.pipelines.prompts --prepare
+      - name: Reproduce synthetic evaluation snapshot offline
+        run: |
+          python -m evalbench.pipelines.snapshot --fixture --version fixture-v1
+          python -m evalbench.pipelines.snapshot --fixture --version fixture-v1 --verify

@@ -14,6 +14,58 @@ python -m evalbench.pipelines.prompts --prepare
 
 The first command after installation checks the source without writing a dataset. The second creates an ignored local file at `data/processed/pilot-v1.parquet`. Pass `--root` with the checkout path when running elsewhere. Both commands work offline after installation.
 
+## Preview a private run
+
+After installing the checkout, run this from the repository root.
+
+```sh
+python -m evalbench.pipelines.runner --run-id demo --model example --revision demo --hardware CPU --conditions warm
+```
+
+This validates 18 inputs without contacting a server or writing results. The preview does not inspect existing runs. Only add `--execute` after separate collection approval. Replace the placeholders with the installed model, exact revision, hardware and inference conditions. These are operator declarations. Verify the server is offline, uses local weights and cannot forward requests to hosted models. The runner only connects to loopback, but cannot enforce the server's outbound policy.
+
+Use one run ID per model and configuration. The default adapter uses Ollama on port 11434. Select `--provider local-chat` for a local chat completions server on port 8080. Both send one prompt at a time at temperature zero without reference answers. Template differences can affect comparisons.
+
+| Option | Default | Range and meaning |
+|---|---|---|
+| --repeats | 1 | 1–10 passes through the source |
+| --quota | 36 | 1–1000 attempts including retries across restarts |
+| --retries | 1 | 0–3 retries per prompt and repetition with exponential backoff |
+| --timeout | 30 | 1–300 seconds per socket operation |
+| --tokens | 64 | 1–512 requested output tokens per attempt |
+
+Resume by repeating the same command. The ignored SQLite file at `data/raw/runs/<run-id>.sqlite3` stores the manifest, scheduled observations, individual attempts and private responses keyed by observation ID. Changed settings or prompt content require a new ID. Completed observations remain final. Interrupted reservations consume quota and become unknown on resume. Timeouts may leave work running on the server. A retry can therefore duplicate inference. Exhausting quota leaves pending work incomplete. The command exits with status 1 for pending, unknown or failed observations.
+
+Observation latency covers the final attempt only. Inspect attempts for retry timings. Missing token counts and uncomputed scores stay null. Do not publish the database or treat pilot responses as performance evidence.
+
+## Score and verify a local snapshot
+
+Use the pinned data dependencies above. These commands create and independently rebuild a deterministic synthetic example without contacting a model or opening any saved runs.
+
+```sh
+python -m evalbench.pipelines.snapshot --fixture --version fixture-v1
+python -m evalbench.pipelines.snapshot --fixture --version fixture-v1 --verify
+```
+
+For previously authorized local runs, substitute one or more saved run IDs and a new version.
+
+```sh
+python -m evalbench.pipelines.snapshot --run first --run second --version trial-v1
+python -m evalbench.pipelines.snapshot --run first --run second --version trial-v1 --verify
+```
+
+Each version occupies a new ignored directory under `data/processed/snapshots/`. Staging reads SQLite in read-only mode and validates the source, schedule, response joins, token counts, timings and retry history. Resume interrupted runs with unresolved reservations before staging. Verification rebuilds from the same inputs and compares every file byte for byte. Changed runs or writer versions may require a new version. Keep the original runs for verification.
+
+The scorer `pilot-exact-v1` strips outer whitespace. Arithmetic requires a single ASCII integer and accepts an optional sign and leading zeros. Extraction preserves case and punctuation. Classification compares the entire label ignoring case. Extra explanations score zero.
+
+| File | Contents |
+|---|---|
+| observations.parquet | One row per run ID and observation ID, with task, family, split, repetition, status, error, final latency, usage and binary score. Failed, pending and unknown rows have null scores. |
+| attempts.parquet | One row per attempt, joined on run ID and observation ID. Includes attempt number, UTC start, outcome and elapsed milliseconds. |
+| manifest.json | Scope, version, source register, run settings, status and split counts, scoring and writer versions, Parquet sizes, row counts and SHA-256 digests. |
+
+The fixture uses artificial timestamps, answers and timings. Neither mode exports prompt, reference or response bodies. Operator-supplied settings can still contain sensitive information. Collection commit and pricing are unknown in the current run format. Checksums establish consistency only. Both modes prohibit publication.
+
 ## Contract
 
 The input is a UTF-8 CSV with LF endings and a fixed header. The Parquet output prepends the registered source ID. All columns are non-null strings. The schema metadata records `prompts-v1` and offline scope.
