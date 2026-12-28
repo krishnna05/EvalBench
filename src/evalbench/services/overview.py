@@ -32,6 +32,21 @@ class Result:
     median_ms: float | None
     usd_per_1000: float | None
     price_version: str | None
+    p95_ms: float | None = None
+    quality_low: float | None = None
+    quality_high: float | None = None
+
+    @property
+    def workload(self):
+        return (
+            self.task,
+            self.source,
+            self.scorer,
+            self.conditions,
+            self.workload_sha256,
+            self.prompts,
+            self.scheduled,
+        )
 
     @property
     def identity(self):
@@ -67,16 +82,40 @@ class Result:
             or tuple(sorted(counts)) != counts
         ):
             raise ValueError("Inconsistent counts")
-        for value in (self.median_ms, self.usd_per_1000):
+        for value in (
+            self.median_ms,
+            self.usd_per_1000,
+            self.p95_ms,
+            self.quality_low,
+            self.quality_high,
+        ):
             if value is not None and (
                 type(value) not in (int, float) or not math.isfinite(value) or value < 0
             ):
                 raise ValueError("Invalid measurement")
         if not self.succeeded and self.median_ms is not None:
             raise ValueError("Latency without successful requests")
-        if self.usd_per_1000 is not None and (
-            not isinstance(self.price_version, str) or not self.price_version.strip()
+        if self.p95_ms is not None and (self.median_ms is None or self.p95_ms < self.median_ms):
+            raise ValueError("Invalid tail latency")
+        if self.quality_low is not None or self.quality_high is not None:
+            if (
+                self.quality_low is None
+                or self.quality_high is None
+                or self.scored != self.scheduled
+                or self.prompts < 2
+                or not 0 < self.correct < self.scored
+                or not self.quality_low <= self.quality <= self.quality_high <= 1
+                or self.quality_low == self.quality_high
+            ):
+                raise ValueError("Invalid quality interval")
+        if self.price_version is not None and (
+            not isinstance(self.price_version, str)
+            or not self.price_version.strip()
+            or len(self.price_version) > 160
+            or not self.price_version.isprintable()
         ):
+            raise ValueError("Invalid price version")
+        if self.usd_per_1000 is not None and self.price_version is None:
             raise ValueError("Missing pricing evidence")
 
 
@@ -99,11 +138,7 @@ class Release:
         # Full coverage prevents a changing subset of failures from driving a delta.
         comparable = (
             current.scored == current.scheduled == previous.scheduled == previous.scored
-            and current.prompts == previous.prompts
-            and current.workload_sha256 == previous.workload_sha256
-            and current.source == previous.source
-            and current.scorer == previous.scorer
-            and current.conditions == previous.conditions
+            and current.workload == previous.workload
         )
         return current, previous if comparable else None
 

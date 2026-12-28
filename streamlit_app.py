@@ -5,6 +5,7 @@ from pathlib import Path
 import streamlit as st
 
 from evalbench import __version__
+from evalbench.services.leaderboard import METRICS, export_csv, ranking, workloads
 from evalbench.services.overview import load_release
 
 MARK = Path(__file__).resolve().parent / "dashboard" / "assets" / "mark.svg"
@@ -151,14 +152,138 @@ def benchmarks(release, error, limit):
         st.caption(f"Price version {row.price_version}")
 
 
+def interval(row):
+    if row.quality_low is None:
+        return "—"
+    return f"{percent(row.quality_low)} – {percent(row.quality_high)}"
+
+
+def milliseconds(value):
+    return "—" if value is None else f"{value:,.1f} ms"
+
+
+def comparison_card(row):
+    st.caption(f"{row.provider} · {row.revision} · {row.collected}")
+    st.markdown(f"**{row.task}**")
+    st.progress(row.scored / row.scheduled, text=f"{row.scored:,} of {row.scheduled:,} scored")
+    st.metric("Quality", percent(row.quality))
+    st.caption(f"95% interval  {interval(row)}")
+    st.metric("Reliability", percent(row.reliability))
+    st.caption(f"{row.succeeded:,} successes in {row.issued:,} confirmed requests")
+    st.metric("Median latency", milliseconds(row.median_ms))
+    st.caption(f"P95  {milliseconds(row.p95_ms)}")
+    st.metric(
+        "Cost per 1,000", dollars(row.usd_per_1000) if row.usd_per_1000 is not None else "—"
+    )
+    st.caption(f"Price version  {row.price_version or '—'}")
+
+
+def leaderboard(release, error):
+    st.header("Model leaderboard", anchor=False)
+    if error:
+        st.error("Release verification failed. Rankings are unavailable.")
+        return
+    if release is None:
+        st.info("Rankings will appear when reviewed model results are published.")
+        st.write(
+            "Compare models on the same prompts and see how quality, response time, "
+            "reliability and cost differ for your task."
+        )
+        st.button("See how scores work", on_click=navigate, args=("Methodology",))
+        return
+    st.caption(
+        f"{release.version} · Published {release.published} · Latest result per model version"
+    )
+    left, right = st.columns(2)
+    task = left.selectbox("Benchmark task", sorted({r.task for r in release.rows}))
+    metric = right.selectbox("Rank by", list(METRICS))
+    groups = workloads(release, task)
+    index = 0
+    if len(groups) > 1:
+        labels = [
+            f"{i + 1}. {g[0].source} · {g[0].conditions} · {g[0].prompts} prompts "
+            f"· {len(g)} models"
+            for i, g in enumerate(groups)
+        ]
+        index = labels.index(st.selectbox("Matched workload", labels))
+    group = groups[index]
+    sample = group[0]
+    st.caption(
+        f"{sample.prompts:,} prompts · {sample.source} · {sample.scorer} · "
+        f"{sample.conditions} · {sample.workload_sha256[:12]}"
+    )
+    providers = sorted({r.provider for r in group})
+    if len(providers) > 1:
+        selected = st.multiselect("Providers", providers, placeholder="All providers")
+        if selected:
+            group = [r for r in group if r.provider in selected]
+    ranked = ranking(group, metric)
+    if len({r.price_version for r in group if r.usd_per_1000 is not None}) > 1:
+        st.warning("Price versions differ. Costs are shown without a cost ranking.")
+    st.dataframe(
+        [
+            {
+                "Rank": rank,
+                "Model": r.model,
+                "Provider": r.provider,
+                "Revision": r.revision,
+                "Task": r.task,
+                "Quality": r.quality,
+                "95% interval": interval(r),
+                "Reliability": r.reliability,
+                "Median (ms)": r.median_ms,
+                "P95 (ms)": r.p95_ms,
+                "USD / 1,000": r.usd_per_1000,
+                "Prompts": r.prompts,
+                "Scored": r.scored,
+                "Scheduled": r.scheduled,
+                "Confirmed": r.issued,
+                "Succeeded": r.succeeded,
+                "Collected": r.collected,
+                "Price version": r.price_version,
+            }
+            for rank, r in ranked
+        ],
+        hide_index=True,
+        column_config={
+            "Rank": st.column_config.NumberColumn(format="%d"),
+            "Quality": st.column_config.NumberColumn(format="percent"),
+            "Reliability": st.column_config.NumberColumn(format="percent"),
+        },
+    )
+    st.caption(
+        "Equal values share a rank. Missing values stay unranked. Quality requires "
+        "full scoring and reliability requires all requests to be confirmed."
+    )
+    st.download_button(
+        "Download rankings",
+        export_csv(release, metric, ranked),
+        file_name="evalbench-rankings.csv",
+        mime="text/csv",
+        on_click="ignore",
+    )
+    if len(group) < 2:
+        st.info("Select at least two matching model versions to compare results.")
+        return
+    st.subheader("Side by side", anchor=False)
+    first, second = st.columns(2, border=True)
+    choices = {r.identity: r for _, r in ranked}
+    with first:
+        a = st.selectbox("First model", list(choices), format_func=" · ".join)
+        comparison_card(choices[a])
+    with second:
+        b = st.selectbox("Second model", [k for k in choices if k != a], format_func=" · ".join)
+        comparison_card(choices[b])
+
+
 def main():
     st.set_page_config(page_title="EvalBench", page_icon=str(MARK), layout="centered")
     with st.container(horizontal=True, vertical_alignment="center"):
         st.image(str(MARK), width=44)
         st.title("EvalBench", anchor=False)
         st.badge("Public preview", color="blue")
-    overview, plan, results, methods = st.tabs(
-        ["Home", "Budget planner", "Benchmarks", "Methodology"],
+    overview, plan, results, board, methods = st.tabs(
+        ["Home", "Budget planner", "Benchmarks", "Leaderboard", "Methodology"],
         key="section",
         on_change="rerun",
     )
@@ -172,6 +297,9 @@ def main():
         home(release, error, count, limit)
     with results:
         benchmarks(release, error, limit)
+    if board.open:
+        with board:
+            leaderboard(release, error)
     with methods:
         st.subheader("How to read the results", anchor=False)
         st.markdown(
@@ -184,6 +312,17 @@ def main():
             "A dash means the measurement is unavailable.\n"
             "- **Quality changes** compare fully scored runs with the same model version, "
             "task, prompts, repetitions, scorer and conditions."
+        )
+        st.subheader("How rankings work", anchor=False)
+        st.write(
+            "Each task uses the latest result per model version. Only matching workloads "
+            "appear together. Higher quality and reliability rank first. Lower latency "
+            "and cost rank first. P95 is the 95th percentile of successful response times."
+        )
+        st.write(
+            "Quality intervals are reviewed 95% bootstrap estimates over distinct prompts. "
+            "A dash means no supported interval was supplied. Rank differences alone "
+            "do not establish statistical significance."
         )
         st.subheader("How the planner works", anchor=False)
         st.markdown(

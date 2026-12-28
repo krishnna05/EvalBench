@@ -18,6 +18,14 @@ The `overview-v1` document has public scope, a version, an ISO publication date 
 
 The workload digest must cover the ordered prompt IDs, input versions, splits and repetitions. Include hardware and inference settings in the conditions. Quality changes compare the latest two collection dates only when workload, source, scorer, conditions, counts and full coverage match. A change in percentage points is descriptive and carries no significance claim.
 
+## Leaderboard checks
+
+Open Leaderboard and check that an absent or rejected release exposes neither rankings nor downloads. For approved releases, verify that task, workload and provider filters select the intended model versions. Compare the downloaded CSV against the filtered table. Sorting a displayed column changes the view only. The Rank by control determines ranks and export order.
+
+Each row may include `p95_ms` for successful requests and a pair of decimal quality bounds, `quality_low` and `quality_high`. Omit unsupported fields. Only supply reviewed 95% bootstrap intervals computed offline over independent prompts after aggregating repetitions. Check sample sufficiency, full coverage, nondegenerate estimates and consistent scoring before approval. The dashboard cannot reconstruct uncertainty from aggregate counts.
+
+Ranks use unrounded measurements and ties share a position. The next position skips the number of tied entries. Missing measurements remain blank in the CSV. Quality requires all scheduled requests to be scored and reliability requires confirmed issuance for every request. Different price versions disable cost ranking across the selection. Median and p95 describe successful attempts, so check reliability alongside latency.
+
 ## Community Cloud
 
 After deployment approval, follow the [official deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
