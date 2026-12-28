@@ -26,6 +26,19 @@ Each row may include `p95_ms` for successful requests and a pair of decimal qual
 
 Ranks use unrounded measurements and ties share a position. The next position skips the number of tied entries. Missing measurements remain blank in the CSV. Quality requires all scheduled requests to be scored and reliability requires confirmed issuance for every request. Different price versions disable cost ranking across the selection. Median and p95 describe successful attempts, so check reliability alongside latency.
 
+## Explorer and historical playground
+
+Explorer loads on demand. It never opens a run database or a private snapshot. With no public history it shows the data dictionary. A rejected file hides the explorer data without disabling the budget planner.
+
+Historical publication needs its own review. Check each record for personal data, confidential material, source rights and output redistribution rights before committing anything. The pilot is excluded. A digest verifies file identity only. Review `dashboard/history.json` together with the pin in `evalbench.services.history.APPROVED_SHA256`. Never put private text into this file, even in unused fields.
+
+- Use schema `history-v1`, scope `public`, the overview version and its exact digest in `overview_sha256`. Set `publish_results` to true and specify a boolean `publish_text`. The file limit is 4,000,000 bytes.
+- In `sources`, key each license declaration by the corresponding overview source. Include `license`, `publish_results` and an explicit `text_fields` list of permitted fields. Use an empty list for numeric results only.
+- Supply 1–5,000 `records` following the service's `Record` fields. Each `summary` is a zero-based index into the pinned overview rows. Keep record IDs unique and include each prompt and repetition only once per summary. Use null for missing measurements. Cost estimates require a price version.
+- Keep `texts` separate, keyed by record ID. Include only individually reviewed `prompt`, `reference` or `response` fields up to 16,384 UTF-8 bytes each. Use an empty object when text publication is disabled. Check that text displays literally and does not appear in tables.
+
+Charts and missing counts describe the selected public records only. Pearson correlation uses complete pairs within one task and collection, with at least three pairs and variation in both fields. Outliers use inclusive quartiles and 1.5 IQR fences for non-score fields with at least four values. The outlier checkbox narrows the historical table only. Confirm that changing category or page updates the 25-row view and selected record without making model requests.
+
 ## Community Cloud
 
 After deployment approval, follow the [official deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).

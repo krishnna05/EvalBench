@@ -282,8 +282,8 @@ def main():
         st.image(str(MARK), width=44)
         st.title("EvalBench", anchor=False)
         st.badge("Public preview", color="blue")
-    overview, plan, results, board, methods = st.tabs(
-        ["Home", "Budget planner", "Benchmarks", "Leaderboard", "Methodology"],
+    overview, plan, results, board, explore, methods = st.tabs(
+        ["Home", "Budget planner", "Benchmarks", "Leaderboard", "Explorer", "Methodology"],
         key="section",
         on_change="rerun",
     )
@@ -300,6 +300,11 @@ def main():
     if board.open:
         with board:
             leaderboard(release, error)
+    if explore.open:
+        from evalbench.views.explorer import explorer
+
+        with explore:
+            explorer(PUBLIC.parent, release, error)
     with methods:
         st.subheader("How to read the results", anchor=False)
         st.markdown(

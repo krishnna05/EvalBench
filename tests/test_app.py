@@ -14,6 +14,7 @@ def test_public_preview():
         "Budget planner",
         "Benchmarks",
         "Leaderboard",
+        "Explorer",
         "Methodology",
     ]
     assert "No validated benchmark" in app.info[0].value
