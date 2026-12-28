@@ -5,8 +5,18 @@ The preview runs as one Streamlit process. The public budget planner uses visito
 ## Preflight
 
 1. Follow [local setup](README.md#local-setup) and run the tests. In a separate clean Python 3.12 environment install only `requirements.txt`. It installs the local `evalbench` package, Streamlit, DuckDB and PyArrow. The preview does not load local snapshots.
-2. Run `python -m streamlit run streamlit_app.py` from the repository root. Check `/_stcore/health` for `ok`, then open the app and test all tabs. A $60 budget with 500 requests daily over 20 days should yield $6 per 1,000 requests.
+2. Run `python -m streamlit run streamlit_app.py` from the repository root. Check `/_stcore/health` for `ok`, then test both Home actions and all tabs. A $60 budget with 500 requests daily over 20 days should yield $6 per 1,000 requests on the planner and Home.
 3. Review changes and GitHub Actions. Under repository settings, protect main with a required pull request and both Python matrix checks after they have run. Verify enforcement before relying on it. Connected main pushes can trigger updates immediately.
+
+## Public benchmark overview
+
+The preview ships without a release. Home and Benchmarks continue to show the visitor's budget target. The app never searches private run or snapshot folders. Missing or invalid approved data hides results and leaves the planner usable.
+
+Publication requires separate approval. Review the aggregate-only `dashboard/overview.json` and pin its exact SHA-256 in `evalbench.services.overview.APPROVED_SHA256` in the same change. Review provenance, redistribution rights, pricing and calculations before pinning. Never relabel pilot or fixture data as public.
+
+The `overview-v1` document has public scope, a version, an ISO publication date in `published`, `publish_results` true, `publish_text` false and up to 1,000 rows following the service's `Result` fields. Keep it within one million bytes. Supply one summary per provider, model, revision, task and collection day. Counts use binary scoring and distinct prompt IDs. Missing latency and cost are null. Estimated USD per 1,000 requests requires a price version.
+
+The workload digest must cover the ordered prompt IDs, input versions, splits and repetitions. Include hardware and inference settings in the conditions. Quality changes compare the latest two collection dates only when workload, source, scorer, conditions, counts and full coverage match. A change in percentage points is descriptive and carries no significance claim.
 
 ## Community Cloud
 
