@@ -59,6 +59,16 @@ The effect is the second model's value minus the first, averaged over repetition
 
 For each metric the initial screening threshold is 20 independent prompts with full coverage and varying paired differences. This threshold does not guarantee power. The 95% percentile interval uses 2,000 paired bootstrap draws with seed 1701. Collapsed intervals are suppressed. Tests use absolute paired mean differences, enumerating sign flips for up to 14 nonzero differences. Larger supports use 9,999 draws with seed 1702 and a plus-one correction. Resampling runs in batches of 64. Holm adjustment at 0.05 covers the four measures for a single model pair and task, counting withheld tests conservatively. Intervals are marginal. Exploring additional pairs or tasks is outside this correction.
 
+## Predictions
+
+The Predictions tab loads a fixed `dashboard/predictor.json` only when an approved overview and a reviewed digest in `evalbench.services.prediction.APPROVED_SHA256` exist. The default is disabled. No visitor model uploads, executable serialization, training packages or remote requests are needed. Missing or corrupt approved files hide estimates. Check that other tabs remain usable.
+
+Start with a separately approved private [training export](TRAINING.md). Verify the report digest and exact provider, model, revision, source, task and conditions against the approved overview. Review the effects of any change in settings or hardware. The restricted `predictor-v1` bundle supports one configuration, at most three targets, 32 trees per target, depth four and two million bytes total. Approve the final bytes, including public scope, release version and publication flag, together with their pin. Do not add synthetic models, raw observations or private metadata.
+
+Require independent calibration review before marking failure risk as `calibration_reviewed`. Regression intervals are optional per task. Supply a positive absolute residual radius in target units only after separate calibration and independent evaluation. Record `independent`, `coverage`, `prompts` and `radius` under the target's `intervals` entry for that task. The display threshold is at least 90% empirical coverage on at least 50 independent prompts. This threshold alone cannot guarantee future coverage. Omit intervals without evidence.
+
+Check the training ranges with character, UTF-8 byte and whitespace-delimited word counts. The app accepts no prompt text. Cost uses a separate user-supplied billable input count and expected output tokens only when the standard price catalog matches the exact model identity. Local model estimates never inherit hosted prices.
+
 ## Community Cloud
 
 After deployment approval, follow the [official deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).

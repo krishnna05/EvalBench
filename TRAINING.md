@@ -30,4 +30,18 @@ Replace the example IDs with actual authorized inputs. The optional later run mu
 - Latency in milliseconds and output token counts use successful requests with observed values. Compare mean absolute error with the training median. Failure probability uses confirmed successes and failures only. Compare Brier score with training prevalence and inspect five equal-width calibration bins. Missing bins are empty. Repetitions contribute separately, so review coverage and prompt balance.
 - Initial eligibility requires 60 distinct usable training prompts and 20 in each evaluation partition, with at least three families per partition. Classification also requires five distinct prompts per outcome per partition. Constant training targets are withheld. These are screening thresholds, not a statistical power guarantee.
 - Compare 32-tree random forests and CPU XGBoost at depths two and four against a constant baseline. Fit only on training data. Select the lowest validation loss, preferring the baseline on ties. Freeze selection before test and optional temporal evaluation. Do not tune against test scores.
-- `insufficient` indicates missing support. `withheld` means the validation choice failed to outperform the baseline on every required holdout. `research_only` still requires independent review of calibration, uncertainty, stability and scope. No model files are exported. Never use these reports as public predictions.
+- `insufficient` indicates missing support. `withheld` means the validation choice failed to outperform the baseline on every required holdout. `research_only` still requires independent review of calibration, uncertainty, stability and scope. Training writes only the report.
+
+## Stage portable trees for review
+
+After the smoke experiment, exercise the offline exporter with
+
+```sh
+python -m evalbench.pipelines.export --name smoke
+```
+
+The command reproduces the named report and refits its validation choices on training rows only. For each eligible target it converts the 32 trees to bounded numeric JSON and checks predictions against the original estimator on every available partition. The local file `mlruns/smoke.trees.json` cannot be served. Use a new experiment name for a new export. Never promote a synthetic model.
+
+For authorized private runs the same command accepts the experiment name. Each target records held-out MAE or Brier score, baseline error and permutation importance. Importance is the mean increase in held-out loss across five seeded shuffles. Task indicators move together. Correlated features can conceal each other's effects. The experiment report digest identifies the exact run.
+
+Training ranges are per task and target. They cannot establish joint coverage or reliability on novel workloads. Review task-level support, hardware, inference settings, latency drift, calibration and source permissions independently before considering release. Remove unsupported targets and tasks. No interval is inferred from test error.

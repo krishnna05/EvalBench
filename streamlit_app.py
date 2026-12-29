@@ -289,7 +289,7 @@ def main():
         st.image(str(MARK), width=44)
         st.title("EvalBench", anchor=False)
         st.badge("Public preview", color="blue")
-    overview, plan, results, board, explore, lab, methods = st.tabs(
+    overview, plan, results, board, explore, lab, forecasts, methods = st.tabs(
         [
             "Home",
             "Budget planner",
@@ -297,6 +297,7 @@ def main():
             "Leaderboard",
             "Explorer",
             "Statistical lab",
+            "Predictions",
             "Methodology",
         ],
         key="section",
@@ -325,6 +326,11 @@ def main():
 
         with lab:
             render(PUBLIC.parent, release, error)
+    if forecasts.open:
+        from evalbench.views.predictions import render as render_predictions
+
+        with forecasts:
+            render_predictions(PUBLIC.parent, release, error)
     with methods:
         st.subheader("How to read the results", anchor=False)
         st.markdown(

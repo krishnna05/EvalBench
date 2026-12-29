@@ -11,9 +11,8 @@ from pathlib import Path
 
 from evalbench.pipelines.prompts import ID, SPLITS, TASKS, load_prompts
 from evalbench.pipelines.snapshot import digest, stage
-
-FEATURES = ("characters", "utf8_bytes", "words", *TASKS)
-TARGETS = ("elapsed_ms", "output_tokens", "failure")
+from evalbench.services.prediction import FEATURES as FEATURES
+from evalbench.services.prediction import TARGETS as TARGETS
 
 
 @dataclass(frozen=True)
