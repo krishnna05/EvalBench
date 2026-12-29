@@ -1,0 +1,32 @@
+# Reviewed standard text prices. Preserve the model revision separately from the rate date.
+version = "openai-standard-2026-12-29"
+reviewed = 2026-12-29
+provider = "OpenAI"
+tier = "standard"
+currency = "USD"
+unit = 1000000
+pricing_url = "https://developers.openai.com/api/docs/pricing"
+
+[[models]]
+model = "gpt-5.4"
+revision = "2026-03-05"
+effective = 2026-03-05
+input_rate = "2.50"
+output_rate = "15.00"
+source = "https://openai.com/index/introducing-gpt-5-4/"
+
+[[models]]
+model = "gpt-5.4-mini"
+revision = "2026-03-17"
+effective = 2026-03-17
+input_rate = "0.75"
+output_rate = "4.50"
+source = "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+
+[[models]]
+model = "gpt-5.5"
+revision = "2026-04-23"
+effective = 2026-04-24
+input_rate = "5.00"
+output_rate = "30.00"
+source = "https://openai.com/index/introducing-gpt-5-5/"

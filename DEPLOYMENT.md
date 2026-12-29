@@ -8,6 +8,16 @@ The preview runs as one Streamlit process. The public budget planner uses visito
 2. Run `python -m streamlit run streamlit_app.py` from the repository root. Check `/_stcore/health` for `ok`, then test both Home actions and all tabs. A $60 budget with 500 requests daily over 20 days should yield $6 per 1,000 requests on the planner and Home.
 3. Review changes and GitHub Actions. Under repository settings, protect main with a required pull request and both Python matrix checks after they have run. Verify enforcement before relying on it. Connected main pushes can trigger updates immediately.
 
+## Cost planner
+
+Enable **Compare model costs** in Budget planner. The default scenario uses 1,000 uncached input tokens, 250 billable output tokens, 1,000 daily requests and 30 days. At the included rates, monthly estimates are $187.50 for GPT-5.4 and $56.25 for GPT-5.4 mini. Reverse the selection to check the direction of savings. An optional manual exchange rate of 80 INR per USD converts the first estimate to ₹15,000. This is a test input.
+
+Keep `configs/pricing.toml` in the checkout. For updates, check [standard API pricing](https://developers.openai.com/api/docs/pricing) and the dated provider announcements linked in the file. Confirm the exact [GPT-5.4](https://developers.openai.com/api/docs/models/gpt-5.4), [GPT-5.4 mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini) and [GPT-5.5](https://developers.openai.com/api/docs/models/gpt-5.5) snapshot names, token limits and availability. Update the review date and catalog version together. Keep the rate effective date distinct from the model revision. Enter standard input and output prices as decimal strings in USD per million tokens. Recheck test expectations after price changes. Invalid or missing rates disable comparisons while leaving the basic planner available.
+
+The planner performs local scenario arithmetic. It does not check account rates, exchange markets or provider availability. Use total billable output including reasoning tokens. The supported range is 1–272,000 input and 0–128,000 output tokens per request. Exclude sessions that cross the standard pricing threshold. Monthly and annual totals assume unchanged rates and volume. Savings compare identical token counts. Absolute differences still apply when the baseline is zero, but percentage savings are undefined.
+
+Quality differences use the latest approved result for each exact provider, model and revision. Only fully scored rows with matching workloads qualify. Use provider `OpenAI`, the model name and the separate revision date from the catalog. Pricing alone never produces a quality score.
+
 ## Public benchmark overview
 
 The preview ships without a release. Home and Benchmarks continue to show the visitor's budget target. The app never searches private run or snapshot folders. Missing or invalid approved data hides results and leaves the planner usable.

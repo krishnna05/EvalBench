@@ -17,7 +17,7 @@ def dollars(value):
     return f"${value:,.4f}" if value >= 1e-4 else f"${value:.3g}"
 
 
-def planner():
+def planner(release):
     st.subheader("What can each request cost?", anchor=False)
     st.write("Set a monthly spending limit and estimate how many requests you’ll send.")
     with st.container(border=True):
@@ -35,9 +35,11 @@ def planner():
         )
         per_thousand = limit * 1000
         batch.metric("Budget per 1,000", dollars(per_thousand))
-    st.caption(
-        "Planning scenario only. These values use your inputs and exclude provider rates."
-    )
+    st.caption("These budget targets use your inputs and exclude provider rates.")
+    if st.toggle("Compare model costs", key="compare_costs"):
+        from evalbench.views.costs import render
+
+        render(MARK.parents[2] / "configs" / "pricing.toml", release, budget, volume, days)
     return count, per_thousand
 
 
@@ -305,7 +307,7 @@ def main():
     except ValueError:
         release, error = None, True
     with plan:
-        count, limit = planner()
+        count, limit = planner(release)
     with overview:
         home(release, error, count, limit)
     with results:
@@ -355,6 +357,11 @@ def main():
             "3. Multiply by 1,000 to compare with quotes for larger batches."
         )
         st.write("Displayed amounts are rounded. Actual costs depend on token usage and rates.")
+        st.write(
+            "For model estimates, multiply input and output tokens by their respective "
+            "rates per million, add them and divide by one million. Savings use the "
+            "same workload for both models. INR conversion uses your manual rate."
+        )
         st.caption("No prompts are sent to model providers. Live evaluation is disabled.")
     st.divider()
     st.caption(f"EvalBench v{__version__}   ·   [View on GitHub]({REPO})")
