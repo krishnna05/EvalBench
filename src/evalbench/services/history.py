@@ -6,7 +6,7 @@ import math
 import re
 import statistics
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from evalbench.services import overview
@@ -14,6 +14,7 @@ from evalbench.services.overview import Release
 
 APPROVED_SHA256: str | None = None
 TEXT_FIELDS = ("prompt", "reference", "response")
+ENDPOINTS = ("quality", "reliability", "latency", "cost")
 MEASURES = {
     "Latency (ms)": "elapsed_ms",
     "Input tokens": "input_tokens",
@@ -73,6 +74,34 @@ class History:
     records: tuple[Record, ...]
     texts: dict[str, dict[str, str]]
     licenses: dict[str, str]
+    reviews: dict[tuple[int, int], frozenset[str]] = field(default_factory=dict)
+
+
+def parse_reviews(items, release, groups):
+    """Only a reviewed pair may support inference. Exchangeability is metric-specific."""
+    reviews = {}
+    if not isinstance(items, list) or len(items) > 1000:
+        raise ValueError("Invalid comparison list")
+    for item in items:
+        a, b = item["summaries"]
+        metrics = item["exchangeable"]
+        if (
+            type(a) is not int
+            or type(b) is not int
+            or a not in groups
+            or b not in groups
+            or release.rows[a].identity == release.rows[b].identity
+            or release.rows[a].workload != release.rows[b].workload
+            or item["independent_prompts"] is not True
+            or not isinstance(metrics, list)
+            or not set(metrics).issubset(ENDPOINTS)
+        ):
+            raise ValueError("Invalid comparison review")
+        key = min(a, b), max(a, b)
+        if key in reviews:
+            raise ValueError("Duplicate comparison review")
+        reviews[key] = frozenset(metrics)
+    return reviews
 
 
 def parse_history(doc, release):
@@ -147,7 +176,9 @@ def parse_history(doc, release):
         for value in fields.values():
             if not isinstance(value, str) or not value.strip() or len(value.encode()) > 16384:
                 raise ValueError("Invalid text")
-    return History(records, texts, licenses)
+    return History(
+        records, texts, licenses, parse_reviews(doc.get("comparisons", []), release, groups)
+    )
 
 
 def load_history(folder: Path, release: Release | None):

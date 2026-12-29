@@ -39,6 +39,16 @@ Historical publication needs its own review. Check each record for personal data
 
 Charts and missing counts describe the selected public records only. Pearson correlation uses complete pairs within one task and collection, with at least three pairs and variation in both fields. Outliers use inclusive quartiles and 1.5 IQR fences for non-score fields with at least four values. The outlier checkbox narrows the historical table only. Confirm that changing category or page updates the 25-row view and selected record without making model requests.
 
+## Statistical lab
+
+The lab and the leaderboard's Paired statistics panel use the same approved history. No additional file is needed. With no review, matched records support descriptive differences only. The lab can select historical results. The leaderboard uses the selected latest results.
+
+An optional `comparisons` list in the pinned history records reviewer decisions for up to 1,000 pairs. Each entry contains two distinct overview row indices in `summaries`, `independent_prompts` set to true and an `exchangeable` list drawn from `quality`, `reliability`, `latency` and `cost`. Omit the pair if dependence between prompts or sampling bias undermines bootstrap inference. Only list a measure if swapping model labels within prompt under the null is defensible. Review order effects, repeated templates, hardware, provider outages, timing and price changes. Never assume exchangeability solely from matching IDs.
+
+The effect is the second model's value minus the first, averaged over repetitions within prompt and then equally across prompts. Quality and reliability use percentage points. Latency uses mean milliseconds. Cost uses estimated USD per 1,000 requests at a common price version. Each metric requires matching task, source, scorer, workload digest, conditions, prompt IDs, categories and repetition numbers. Missing values exclude the prompt for that metric. Partial coverage supports description only.
+
+For each metric the initial screening threshold is 20 independent prompts with full coverage and varying paired differences. This threshold does not guarantee power. The 95% percentile interval uses 2,000 paired bootstrap draws with seed 1701. Collapsed intervals are suppressed. Tests use absolute paired mean differences, enumerating sign flips for up to 14 nonzero differences. Larger supports use 9,999 draws with seed 1702 and a plus-one correction. Resampling runs in batches of 64. Holm adjustment at 0.05 covers the four measures for a single model pair and task, counting withheld tests conservatively. Intervals are marginal. Exploring additional pairs or tasks is outside this correction.
+
 ## Community Cloud
 
 After deployment approval, follow the [official deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).

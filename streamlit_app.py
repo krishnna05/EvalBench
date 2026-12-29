@@ -274,6 +274,11 @@ def leaderboard(release, error):
     with second:
         b = st.selectbox("Second model", [k for k in choices if k != a], format_func=" · ".join)
         comparison_card(choices[b])
+    with st.expander("Paired statistics", key="paired_stats", on_change="rerun") as stats:
+        if stats.open:
+            from evalbench.views.lab import render
+
+            render(PUBLIC.parent, release, error, (choices[a], choices[b]))
 
 
 def main():
@@ -282,8 +287,16 @@ def main():
         st.image(str(MARK), width=44)
         st.title("EvalBench", anchor=False)
         st.badge("Public preview", color="blue")
-    overview, plan, results, board, explore, methods = st.tabs(
-        ["Home", "Budget planner", "Benchmarks", "Leaderboard", "Explorer", "Methodology"],
+    overview, plan, results, board, explore, lab, methods = st.tabs(
+        [
+            "Home",
+            "Budget planner",
+            "Benchmarks",
+            "Leaderboard",
+            "Explorer",
+            "Statistical lab",
+            "Methodology",
+        ],
         key="section",
         on_change="rerun",
     )
@@ -305,6 +318,11 @@ def main():
 
         with explore:
             explorer(PUBLIC.parent, release, error)
+    if lab.open:
+        from evalbench.views.lab import render
+
+        with lab:
+            render(PUBLIC.parent, release, error)
     with methods:
         st.subheader("How to read the results", anchor=False)
         st.markdown(

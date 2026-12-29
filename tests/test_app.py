@@ -15,6 +15,7 @@ def test_public_preview():
         "Benchmarks",
         "Leaderboard",
         "Explorer",
+        "Statistical lab",
         "Methodology",
     ]
     assert "No validated benchmark" in app.info[0].value
