@@ -18,6 +18,16 @@ The planner performs local scenario arithmetic. It does not check account rates,
 
 Quality differences use the latest approved result for each exact provider, model and revision. Only fully scored rows with matching workloads qualify. Use provider `OpenAI`, the model name and the separate revision date from the catalog. Pricing alone never produces a quality score.
 
+## Guided recommendations
+
+Use **Find a model** in Budget planner or open Recommendations. The monthly budget and volume come from the planner. Check that editing the workload and returning preserves the selected constraints. Without an approved benchmark release, the page shows the cost ceiling and explains why no recommendation is available.
+
+Interactive use applies a p95 latency ceiling. Batch use applies a median ceiling. The choice does not change the billing tier. Initial settings are 2,000 ms, 80% quality, 95% reliability and equal preference weights. These are adjustable examples. The service compares the latest result per model version within one task, workload and price version. It requires all outcomes to be confirmed and all successes to be scored. Quality measures correctness among successful requests. Reliability measures successes among confirmed requests. Costs use benchmark rates for the selected workload, independent of the token estimates in the planner.
+
+Monthly USD equals USD per 1,000 multiplied by monthly requests and divided by 1,000. Apply every limit before ranking. At quality weight `w` from zero to one, score equals `w × quality + (1 − w) × unspent budget fraction`. A verified zero-cost option retains the full budget fraction at a zero budget. Missing costs never qualify. Ties favor higher quality, then lower cost, then alphabetical model identity.
+
+Check that increasing the quality weight can change the top choice without changing eligibility. On the cost-quality frontier, equal points stay together. A model is dominated when a qualifying alternative improves quality or cost without worsening the other. If no model qualifies, inspect the individual reasons. The app never relaxes a limit automatically.
+
 ## Public benchmark overview
 
 The preview ships without a release. Home and Benchmarks continue to show the visitor's budget target. The app never searches private run or snapshot folders. Missing or invalid approved data hides results and leaves the planner usable.

@@ -12,6 +12,7 @@ def test_public_preview():
     assert [tab.label for tab in app.tabs] == [
         "Home",
         "Budget planner",
+        "Recommendations",
         "Benchmarks",
         "Leaderboard",
         "Explorer",

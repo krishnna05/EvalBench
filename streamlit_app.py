@@ -40,7 +40,7 @@ def planner(release):
         from evalbench.views.costs import render
 
         render(MARK.parents[2] / "configs" / "pricing.toml", release, budget, volume, days)
-    return count, per_thousand
+    return budget, count, per_thousand
 
 
 def navigate(label):
@@ -289,10 +289,11 @@ def main():
         st.image(str(MARK), width=44)
         st.title("EvalBench", anchor=False)
         st.badge("Public preview", color="blue")
-    overview, plan, results, board, explore, lab, forecasts, methods = st.tabs(
+    overview, plan, guide, results, board, explore, lab, forecasts, methods = st.tabs(
         [
             "Home",
             "Budget planner",
+            "Recommendations",
             "Benchmarks",
             "Leaderboard",
             "Explorer",
@@ -308,7 +309,13 @@ def main():
     except ValueError:
         release, error = None, True
     with plan:
-        count, limit = planner(release)
+        budget, count, limit = planner(release)
+        st.button("Find a model", on_click=navigate, args=("Recommendations",))
+    if guide.open:
+        from evalbench.views.recommendations import render as render_recommendations
+
+        with guide:
+            render_recommendations(release, error, budget, count, navigate)
     with overview:
         home(release, error, count, limit)
     with results:
