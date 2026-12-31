@@ -22,7 +22,7 @@ def test_public_preview():
     ]
     assert "No validated benchmark" in app.info[0].value
     assert app.metric[0].value == "30,000"
-    assert "github.com/krishnna05/EvalBench" in app.caption[-1].value
+    assert app.get("link_button")[-1].proto.url == "https://github.com/krishnna05/EvalBench"
     for button, label in enumerate(("Budget planner", "Benchmarks")):
         app.button[button].click().run()
         assert app.session_state["section"] == label

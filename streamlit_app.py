@@ -418,7 +418,8 @@ def main():
     if os.getenv("EVALBENCH_LIVE", "").strip().lower() not in ("", "0", "false", "off"):
         st.warning("Live mode is unsupported and remains disabled. Remove EVALBENCH_LIVE.")
     st.caption("Offline calculations · Live provider requests disabled")
-    st.caption(f"EvalBench v{__version__}   ·   [View on GitHub]({REPO})")
+    st.caption(f"EvalBench v{__version__}")
+    st.link_button("View on GitHub", REPO)
 
 
 if __name__ == "__main__":

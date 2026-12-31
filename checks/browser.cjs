@@ -42,8 +42,9 @@ async function run() {
       assert.equal(await tabs.count(), headings.length);
       for (const [i, name] of headings.entries()) {
         const tab = tabs.nth(i);
-        await tab.focus();
-        await page.keyboard.press("Enter");
+        await tab.press("Enter");
+        await page.getByRole("tab", { selected: true, name: await tab.innerText(), exact: true })
+          .waitFor({ timeout: 5000 });
         await page.getByRole("heading", { name, exact: true }).waitFor({ timeout: 10000 });
         if (i === 1) {
           const budget = page.getByRole("spinbutton").first();
