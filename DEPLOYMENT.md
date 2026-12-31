@@ -90,6 +90,8 @@ After deployment approval, follow the [official deployment guide](https://docs.s
 
 ## Operations
 
+See the [maintenance guide](MAINTENANCE.md) for logs, offline operation, Docker, release updates and recovery.
+
 [Streamlit documents](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app) sleep after 12 hours of inactivity and approximate, changeable limits of 690 MB–2.7 GB memory and 0.078–2 CPU cores. Expect wake delays. Avoid keep-alives and paid services.
 
 For import failures check the branch, Python version, root requirements file and package installation. For startup errors inspect sanitized build logs and use the workspace reboot command. Revert a failing update through a reviewed Git revert, then repeat the signed-out checks. No benchmark or model artifacts are required for this preview.

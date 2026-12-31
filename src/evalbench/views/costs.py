@@ -4,6 +4,7 @@ from decimal import Decimal
 
 import streamlit as st
 
+from evalbench.services.operations import age_label, checked
 from evalbench.services.pricing import (
     MAX_INPUT,
     MAX_OUTPUT,
@@ -25,7 +26,9 @@ def money(value, symbol="$"):
 
 def sources(catalog):
     with st.expander("Rates and assumptions"):
-        st.caption(f"{catalog.version} · Reviewed {catalog.reviewed}")
+        st.caption(
+            f"{catalog.version} · Reviewed {catalog.reviewed} · {age_label(catalog.reviewed)}"
+        )
         st.write(
             "USD per million uncached input and billable output tokens, including "
             "reasoning tokens. These estimates assume standard text requests."
@@ -84,10 +87,10 @@ def render(path, release, budget, daily, days, active):
         "Use the same token counts and request volume for both models. "
         "Estimates use dated prices and make no API calls."
     )
-    try:
-        catalog = load_catalog(path)
-    except ValueError:
+    catalog, failed = checked("pricing", load_catalog, path)
+    if failed:
         st.warning("Verified prices are unavailable. Your budget targets still apply.")
+        st.button("Retry prices")
         return
     models = catalog.rates
     left, right = st.columns(2)

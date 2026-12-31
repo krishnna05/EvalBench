@@ -1,0 +1,15 @@
+**
+!pyproject.toml
+!README.md
+!requirements.txt
+!requirements-data.txt
+!src/evalbench/__init__.py
+!src/evalbench/services/*.py
+!src/evalbench/views/*.py
+!src/evalbench/pipelines/__init__.py
+!src/evalbench/pipelines/prompts.py
+!streamlit_app.py
+!METHODOLOGY.md
+!.streamlit/config.toml
+!configs/pricing.toml
+!dashboard/assets/mark.svg

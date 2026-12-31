@@ -12,6 +12,7 @@ from evalbench.services.history import (
     distribution,
     load_history,
 )
+from evalbench.services.operations import checked
 from evalbench.services.reports import report, summary
 from evalbench.views.reports import download
 
@@ -128,12 +129,11 @@ def playground(rows, history, result):
 
 def explorer(folder, release, error):
     st.header("Data explorer", anchor=False)
-    try:
-        history = load_history(folder, release)
-    except ValueError:
-        error = True
-    if error:
+    history, failed = checked("history", load_history, folder, release)
+    if error or failed:
         st.error("Release verification failed. Historical records are hidden.")
+        if not error:
+            st.button("Retry history")
         return
     if history is None:
         st.info("No historical records have been approved for public viewing yet.")

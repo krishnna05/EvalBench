@@ -3,6 +3,7 @@
 import streamlit as st
 
 from evalbench.services import prediction
+from evalbench.services.operations import checked
 from evalbench.services.pricing import MAX_INPUT, load_catalog
 from evalbench.services.reports import report
 from evalbench.views.reports import download
@@ -19,12 +20,13 @@ def render(folder, release, error):
     st.write(
         "Estimate response time, output length and failure risk from task and prompt size."
     )
-    try:
-        bundle = prediction.load_bundle(folder / "predictor.json", release)
-    except ValueError:
-        error = True
-    if error:
+    bundle, failed = checked(
+        "predictor", prediction.load_bundle, folder / "predictor.json", release
+    )
+    if error or failed:
         st.error("Model verification failed. Predictions are hidden.")
+        if not error:
+            st.button("Retry predictor")
         return
     if bundle is None:
         st.info("No predictor has been approved for this release.")
@@ -33,6 +35,7 @@ def render(folder, release, error):
         )
         return
     st.text(" · ".join(bundle["identity"]))
+    st.caption(f"Training report SHA-256 · {bundle['report_sha256'][:12]}…")
     st.text(f"Release {release.version} · {bundle['conditions']} · {bundle['source']}")
     models = bundle["models"]
     task = st.selectbox(
@@ -88,10 +91,13 @@ def render(folder, release, error):
             col.caption("No validated interval")
     cost = catalog = None
     if inputs is not None:
-        try:
-            catalog = load_catalog(folder.parent / "configs/pricing.toml")
-        except ValueError:
-            catalog = None
+        catalog, failed = checked(
+            "pricing", load_catalog, folder.parent / "configs/pricing.toml"
+        )
+        if failed:
+            st.warning(
+                "Prices unavailable. Retry by changing the input or refreshing the page."
+            )
         cost = prediction.derived_cost(bundle, results, catalog, inputs)
         if cost is None:
             st.caption(

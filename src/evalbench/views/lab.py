@@ -6,6 +6,7 @@ import streamlit as st
 
 from evalbench.services import history as history_service
 from evalbench.services.history import load_history
+from evalbench.services.operations import checked
 from evalbench.services.reports import report, summary
 from evalbench.services.statistics import MIN_PROMPTS, compare
 from evalbench.views.reports import download
@@ -104,12 +105,11 @@ def render(folder, release, error, models=None):
     if models is None:
         st.header("Statistical lab", anchor=False)
         st.write("Estimate how much two models differ on the same prompts.")
-    try:
-        history = load_history(folder, release)
-    except ValueError:
-        error = True
-    if error:
+    history, failed = checked("history", load_history, folder, release)
+    if error or failed:
         st.error("Release verification failed. Statistical results are hidden.")
+        if not error:
+            st.button("Retry history")
         return
     if history is None:
         st.info("Paired comparisons need approved records for two models on the same task.")

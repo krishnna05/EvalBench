@@ -1,11 +1,13 @@
 """EvalBench public analytics entry point."""
 
+import os
 from pathlib import Path
 
 import streamlit as st
 
 from evalbench import __version__
 from evalbench.services.leaderboard import METRICS, export_csv, ranking, workloads
+from evalbench.services.operations import age_label, checked
 from evalbench.services.overview import load_release
 from evalbench.services.reports import benchmark_report, budget_report
 from evalbench.views.reports import download
@@ -81,7 +83,9 @@ def home(release, error, count, limit):
             models = len({r.identity for r in release.rows})
             tasks = len({r.task for r in release.rows})
             st.write(f"Model versions **{models}** · Tasks **{tasks}**")
+            latest = max(r.collected for r in release.rows)
             st.caption(f"{release.version} · Published {release.published}")
+            st.caption(f"Latest collection {latest} · {age_label(latest)}")
         else:
             st.write("Results unavailable" if error else "Awaiting the first release")
             st.caption("Only reviewed benchmark results appear here.")
@@ -328,10 +332,12 @@ def methodology(release, error):
         "Download a report from the view you want to reproduce. "
         "The planner includes your scenario inputs. The leaderboard uses CSV."
     )
-    try:
-        guide = (MARK.parents[2] / "METHODOLOGY.md").read_text(encoding="utf-8")
-    except OSError:
-        st.warning("The guide is missing from this checkout.")
+    guide, failed = checked(
+        "methodology", (MARK.parents[2] / "METHODOLOGY.md").read_text, "utf-8"
+    )
+    if failed or not guide or not guide.startswith("# EvalBench methodology\n"):
+        st.warning("The guide is unavailable. Retry after restoring METHODOLOGY.md.")
+        st.button("Retry guide")
         return
     intro, *sections = guide.split("\n## ")
     st.markdown(intro.split("\n", 1)[1])
@@ -369,10 +375,10 @@ def main():
         key="section",
         on_change="rerun",
     )
-    try:
-        release, error = load_release(PUBLIC), False
-    except ValueError:
-        release, error = None, True
+    release, error = checked("overview", load_release, PUBLIC)
+    if error:
+        st.warning("Benchmark data failed verification. The budget planner still works.")
+        st.button("Retry verification")
     with plan:
         budget, count, limit = planner(release, plan.open)
         st.button("Find a model", on_click=navigate, args=("Recommendations",))
@@ -407,6 +413,9 @@ def main():
         with methods:
             methodology(release, error)
     st.divider()
+    if os.getenv("EVALBENCH_LIVE", "").strip().lower() not in ("", "0", "false", "off"):
+        st.warning("Live mode is unsupported and remains disabled. Remove EVALBENCH_LIVE.")
+    st.caption("Offline calculations · Live provider requests disabled")
     st.caption(f"EvalBench v{__version__}   ·   [View on GitHub]({REPO})")
 
 
