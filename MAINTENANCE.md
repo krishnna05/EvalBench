@@ -34,6 +34,25 @@ Dashboard checks emit JSON lines on stderr with event, UTC timestamp, app versio
 
 Retry buttons rerun the app with the current scenario. If a problem persists, restore the last verified code, dependencies, catalog, pins and artifacts together through a reviewed revert. Never repin an unexplained mismatch. Rebuild the image or reboot the approved hosted deployment after the revert. Repeat preflight, verify the revision and record the incident and recovery outcome. A browser refresh can reset inputs.
 
+## Qualify a candidate
+
+1. Start with a clean full checkout and the installed project. Run `python checks/audit.py`. It scans blobs reachable from HEAD for selected credential patterns and private paths, rejects large blobs and checks the working dashboard against the approval pins. Review the diff, licenses, ignore rules and permissions separately. The pattern check can miss secrets.
+2. Run the Linux CI matrix and dataset workflow for the candidate revision. Audit the resolved public dependencies of both the runtime image and test environment with pip-audit in a separate environment. Exclude the local EvalBench package from registry lookups. Track unresolved advisories, including [Pillow ImageMath](https://advisories.gitlab.com/pypi/pillow/CVE-2026-137940/). Recheck Pillow when a patched release is available.
+3. Use the commands below from a POSIX shell with Docker, Node and an unused local port 8501. Reserve the Compose project name `evalbench-qualify` for this check. The restart option restarts that project's dashboard. For a running preview without a restart, omit the flag.
+
+```sh
+npm install --prefix .tools/qualify --no-save --ignore-scripts playwright@1.56.1 axe-core@4.10.3
+.tools/qualify/node_modules/.bin/playwright install chromium --only-shell
+docker compose -p evalbench-qualify up --build --wait -d
+NODE_PATH="$PWD/.tools/qualify/node_modules" node checks/browser.cjs --restart
+docker compose -p evalbench-qualify exec -T dashboard grep -E 'VmRSS|VmHWM' /proc/1/status
+docker compose -p evalbench-qualify down
+```
+
+The browser check keeps two independent sessions open, exercises the budget calculation and visits each tab using keyboard activation at desktop and phone widths. It checks horizontal overflow and runs automated axe checks on the default tab contents. Review keyboard focus, zoom, assistive technology and populated data views manually before claiming accessibility. Container timing assumes synchronized host and Docker clocks. Record hardware, elapsed times and server peak resident memory separately from browser memory.
+
+Before changing the preview, tag its image locally with the baseline revision. Rehearse restoring it in the isolated Compose project with a temporary image override and `up --no-build --force-recreate --wait -d`. Check the running image ID, health and budget calculation. Repeat without the override to restore the candidate, then stop the project. Keep deployment approval separate.
+
 ## Update evidence
 
 1. **Onboard a model.** Record provider, exact model ID, immutable revision, license, hardware, limits and conditions. Verify local execution with cloud fallback disabled. Check the supported adapters and parameters with `python -m evalbench.pipelines.runner --help` in a separate development environment.

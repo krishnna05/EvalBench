@@ -58,7 +58,7 @@ def render(folder, release, error):
                 }
             )
     st.caption("Training ranges for this task")
-    st.table(ranges)
+    st.table(ranges, alt="Supported input ranges by prediction target")
     with st.form("request_shape"):
         left, center, right = st.columns(3)
         chars = left.number_input("Characters", 1, 2048, value=None)
@@ -155,4 +155,5 @@ def explain(model, key):
             for name, delta in sorted(model["importance"].items(), key=lambda pair: -pair[1])
         ],
         hide_index=True,
+        alt="Increase in held-out error after shuffling each feature",
     )

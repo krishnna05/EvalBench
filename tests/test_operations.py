@@ -1,4 +1,5 @@
 import json
+import socket
 from datetime import date
 from pathlib import Path
 from unittest.mock import Mock
@@ -56,7 +57,15 @@ def test_offline_without_services(monkeypatch):
     monkeypatch.setenv("EVALBENCH_LIVE", "private-value")
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.setattr(overview, "load_release", lambda path: None)
-    monkeypatch.setattr("socket.socket.connect", Mock(side_effect=AssertionError("network")))
+    connect = socket.socket.connect
+
+    def offline(sock, address):
+        # Windows asyncio builds its internal socket pair over ephemeral loopback TCP.
+        if isinstance(address, tuple) and address[0] == "127.0.0.1" and address[1] >= 49152:
+            return connect(sock, address)
+        raise AssertionError("network")
+
+    monkeypatch.setattr(socket.socket, "connect", offline)
     app = AppTest.from_file(str(APP), default_timeout=30).run()
     assert any("remains disabled" in w.value for w in app.warning)
     assert all("private-value" not in w.value for w in app.warning)

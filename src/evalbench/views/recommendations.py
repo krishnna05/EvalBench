@@ -130,13 +130,18 @@ def show_results(result, prefs):
         ]
         if len(table) > 1:
             st.scatter_chart(
-                table, x="Monthly USD", y="Quality (%)", color="Trade-off", height=240
+                table,
+                x="Monthly USD",
+                y="Quality (%)",
+                color="Trade-off",
+                height=240,
+                alt="Quality versus monthly cost for eligible models",
             )
         st.caption(
             "A frontier model has no qualifying rival with equal or better quality "
             "at equal or lower cost and a strict improvement on at least one."
         )
-        st.dataframe(table, hide_index=True)
+        st.dataframe(table, hide_index=True, alt="Eligible models and their trade-offs")
     if result.excluded:
         st.subheader("Excluded models", anchor=False)
         st.dataframe(
@@ -150,6 +155,7 @@ def show_results(result, prefs):
                 for r, reasons in result.excluded
             ],
             hide_index=True,
+            alt="Models that missed a requirement and the reasons for exclusion",
         )
 
 

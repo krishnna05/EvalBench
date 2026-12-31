@@ -55,7 +55,7 @@ def show_pair(release, history, a, b):
                 "Holm p": effect.adjusted,
             }
         )
-    st.dataframe(rows, hide_index=True)
+    st.dataframe(rows, hide_index=True, alt="Paired differences and uncertainty by measure")
     download(
         "paired",
         report,

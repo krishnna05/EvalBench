@@ -76,7 +76,7 @@ def home(release, error, count, limit):
         st.badge(
             "Reviewed results" if release else "Release status",
             icon=":material/analytics:",
-            color="green" if release else "gray",
+            color="blue",
         )
         st.subheader("Model performance", anchor=False)
         if release:
@@ -260,6 +260,7 @@ def leaderboard(release, error):
             for rank, r in ranked
         ],
         hide_index=True,
+        alt=f"Models ranked by {metric} for the selected workload",
         column_config={
             "Rank": st.column_config.NumberColumn(format="%d"),
             "Quality": st.column_config.NumberColumn(format="percent"),
@@ -327,6 +328,7 @@ def methodology(release, error):
                     for r in release.rows
                 ],
                 hide_index=True,
+                alt="Collection dates, conditions and sources for reviewed results",
             )
     st.write(
         "Download a report from the view you want to reproduce. "
@@ -357,7 +359,7 @@ def methodology(release, error):
 def main():
     st.set_page_config(page_title="EvalBench", page_icon=str(MARK), layout="centered")
     with st.container(horizontal=True, vertical_alignment="center"):
-        st.image(str(MARK), width=44)
+        st.image(str(MARK), width=44, alt="")
         st.title("EvalBench", anchor=False)
         st.badge("Public preview", color="blue")
     overview, plan, guide, results, board, explore, lab, forecasts, methods = st.tabs(

@@ -1,2 +1,2 @@
 # Shared Parquet dependency for offline preparation and analytics.
-pyarrow==27.0.0
+pyarrow==26.0.1

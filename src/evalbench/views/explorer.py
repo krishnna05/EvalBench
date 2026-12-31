@@ -45,6 +45,7 @@ def profile(rows):
             y="Requests",
             color="#1D4ED8",
             height=245,
+            alt=f"Request counts by {label} range",
         )
     else:
         st.info("No measurements for this field in the selection.")
@@ -65,7 +66,7 @@ def profile(rows):
         for missing in [sum(getattr(row, key) is None for row in rows)]
     ]
     with st.expander("Missing values"):
-        st.dataframe(missingness, hide_index=True)
+        st.dataframe(missingness, hide_index=True, alt="Missing values by measure")
     only = False
     if outliers is None:
         st.caption("Outlier checks require four measurements and a nonbinary field.")
@@ -107,7 +108,7 @@ def playground(rows, history, result):
         }
         for r in visible
     ]
-    st.dataframe(table, hide_index=True)
+    st.dataframe(table, hide_index=True, alt="Measurements for this page of public records")
     by_id = {row.id: row for row in visible}
     row = by_id[st.selectbox("Record", list(by_id))]
     st.text(f"{row.prompt_id} · Repeat {row.repetition} · {row.status}")
@@ -166,7 +167,9 @@ def explorer(folder, release, error):
     )
     with st.expander("Category counts"):
         st.dataframe(
-            [{"Category": k, "Records": v} for k, v in counts.most_common()], hide_index=True
+            [{"Category": k, "Records": v} for k, v in counts.most_common()],
+            hide_index=True,
+            alt="Public records by category",
         )
     selected, filters, stats = profile(rows)
     page, record, table = playground(selected, history, result)

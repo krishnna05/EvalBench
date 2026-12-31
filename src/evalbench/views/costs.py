@@ -46,6 +46,7 @@ def sources(catalog):
             ],
             column_config={"Source": st.column_config.LinkColumn(display_text="Source")},
             hide_index=True,
+            alt="Input and output prices per million tokens by model version",
         )
         st.markdown(f"[OpenAI pricing]({PRICING_URL}) · Check current terms before budgeting.")
         st.caption(
@@ -157,7 +158,8 @@ def render(path, release, budget, daily, days, active):
                 other.sku: money(comparison[period], symbol),
             }
             for period, amount in amounts.items()
-        ]
+        ],
+        alt="Estimated spending by period for the two selected models",
     )
     st.caption(
         f"{daily:,} requests per operating day × {days} days per month. "
