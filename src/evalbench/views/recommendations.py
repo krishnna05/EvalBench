@@ -4,6 +4,8 @@ import streamlit as st
 
 from evalbench.services.leaderboard import workloads
 from evalbench.services.recommendations import LATENCY, Preferences, recommend
+from evalbench.services.reports import recommendation_report
+from evalbench.views.reports import download
 
 
 def controls(release, budget, count):
@@ -168,7 +170,11 @@ def render(release, error, budget, count, navigate):
         st.write("You can compare token costs in Budget planner while waiting for results.")
     else:
         group, version, prefs = controls(release, budget, count)
-        show_results(recommend(group, prefs, version), prefs)
+        result = recommend(group, prefs, version)
+        show_results(result, prefs)
+        download(
+            "recommendations", recommendation_report, release, group, version, prefs, result
+        )
     with st.expander("How the recommendation works"):
         st.markdown(
             "- Interactive work uses the 95th percentile of latency. Batch work uses "

@@ -90,9 +90,14 @@ def test_invalid_fields(changes):
         replace(A, **changes).validate(date(2025, 1, 3))
 
 
-def test_csv():
+def test_csv(monkeypatch):
+    monkeypatch.setattr(overview, "APPROVED_SHA256", "a" * 64)
     rows = ranking([replace(C, model="=example"), B], "Cost per 1,000")
-    first, second = csv.DictReader(io.StringIO(export_csv(RELEASE, "Cost per 1,000", rows)))
+    data = export_csv(RELEASE, "Cost per 1,000", rows, ["other", "local"])
+    first, second = csv.DictReader(io.StringIO(data))
+    assert first["provider_filter"] == '["local", "other"]'
+    assert first["overview_sha256"] == "a" * 64
+    assert first["method"] and first["app_version"]
     assert first["model"] == "Beta" and first["usd_per_1000"] == "0"
     assert first["release"] == "v1" and first["quality_low"] == "0.7"
     assert second["rank"] == second["usd_per_1000"] == ""

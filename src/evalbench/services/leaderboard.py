@@ -2,9 +2,13 @@
 
 import csv
 import io
+import json
 from dataclasses import asdict
 
+from evalbench import __version__
+from evalbench.services import overview
 from evalbench.services.overview import Release, Result
+from evalbench.services.reports import MAX_BYTES, METHOD
 
 METRICS = {
     "Quality": "quality",
@@ -59,16 +63,23 @@ def ranking(rows: list[Result], metric: str):
     return result
 
 
-def export_csv(release, metric, ranked):
+def export_csv(release, metric, ranked, providers=()):
     """Include the selection, denominators, provenance and raw numeric values."""
     if not 1 <= len(ranked) <= 1000:
         raise ValueError("Invalid leaderboard size")
     output = io.StringIO(newline="")
     writer = csv.writer(output, quoting=csv.QUOTE_ALL)
+    selection = json.dumps(sorted(providers), ensure_ascii=False)
+    if len(selection.encode()) * len(ranked) > MAX_BYTES:
+        raise ValueError("Narrow the selection before exporting")
     writer.writerow(
         [
             "release",
             "published",
+            "app_version",
+            "method",
+            "overview_sha256",
+            "provider_filter",
             "rank_by",
             "rank",
             "quality",
@@ -80,6 +91,10 @@ def export_csv(release, metric, ranked):
         values = [
             release.version,
             release.published,
+            __version__,
+            METHOD,
+            overview.APPROVED_SHA256,
+            selection,
             metric,
             rank,
             row.quality,
@@ -90,4 +105,7 @@ def export_csv(release, metric, ranked):
             "'" + v if isinstance(v, str) and v.lstrip().startswith(("=", "+", "-", "@")) else v
             for v in values
         )
-    return output.getvalue()
+    data = output.getvalue()
+    if len(data.encode()) > MAX_BYTES:
+        raise ValueError("Narrow the selection before exporting")
+    return data

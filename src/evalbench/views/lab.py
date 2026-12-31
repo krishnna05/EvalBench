@@ -1,9 +1,14 @@
 """Shared statistical views for the lab and the leaderboard."""
 
+from dataclasses import asdict
+
 import streamlit as st
 
+from evalbench.services import history as history_service
 from evalbench.services.history import load_history
+from evalbench.services.reports import report, summary
 from evalbench.services.statistics import MIN_PROMPTS, compare
+from evalbench.views.reports import download
 
 LABELS = {
     "quality": ("Quality", 100, "pp"),
@@ -50,6 +55,17 @@ def show_pair(release, history, a, b):
             }
         )
     st.dataframe(rows, hide_index=True)
+    download(
+        "paired",
+        report,
+        "paired",
+        dict(task=left.task, first=a, second=b),
+        dict(first=summary(left), second=summary(right), effects=[asdict(e) for e in effects]),
+        release=release,
+        sources=dict(history_sha256=history_service.APPROVED_SHA256),
+        limits="Second minus first. Raw effects use fractions, ms and USD per request. "
+        "Intervals are marginal. Holm covers this pair and task only.",
+    )
     for effect in effects:
         label = LABELS[effect.name][0]
         if effect.note:

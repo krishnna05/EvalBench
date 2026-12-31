@@ -181,6 +181,12 @@ def test_empty(monkeypatch):
 
 
 def test_drilldown(monkeypatch, document):
+    exports = []
+
+    def capture(kind, builder, *args, **kwargs):
+        exports.append(builder(*args, **kwargs))
+
+    monkeypatch.setattr("evalbench.views.explorer.download", capture)
     data = history.parse_history(document, RELEASE)
     monkeypatch.setattr("evalbench.views.explorer.load_history", lambda folder, release: data)
     app = explorer(monkeypatch, RELEASE)
@@ -194,6 +200,9 @@ def test_drilldown(monkeypatch, document):
     app.multiselect[0].select("A").run()
     assert not app.exception
     assert len(app.selectbox[-1].options) == 4
+    assert json.loads(exports[-1])["filters"]["categories"] == ["A"]
+    for data in exports:
+        assert b"literal text" not in data and b"Example prompt" not in data
 
 
 def test_numeric_only_pages(monkeypatch, document):

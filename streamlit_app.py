@@ -7,6 +7,8 @@ import streamlit as st
 from evalbench import __version__
 from evalbench.services.leaderboard import METRICS, export_csv, ranking, workloads
 from evalbench.services.overview import load_release
+from evalbench.services.reports import benchmark_report, budget_report
+from evalbench.views.reports import download
 
 MARK = Path(__file__).resolve().parent / "dashboard" / "assets" / "mark.svg"
 PUBLIC = MARK.parents[1] / "overview.json"
@@ -17,7 +19,7 @@ def dollars(value):
     return f"${value:,.4f}" if value >= 1e-4 else f"${value:.3g}"
 
 
-def planner(release):
+def planner(release, active):
     st.subheader("What can each request cost?", anchor=False)
     st.write("Set a monthly spending limit and estimate how many requests you’ll send.")
     with st.container(border=True):
@@ -39,7 +41,11 @@ def planner(release):
     if st.toggle("Compare model costs", key="compare_costs"):
         from evalbench.views.costs import render
 
-        render(MARK.parents[2] / "configs" / "pricing.toml", release, budget, volume, days)
+        render(
+            MARK.parents[2] / "configs" / "pricing.toml", release, budget, volume, days, active
+        )
+    elif active:
+        download("budget", budget_report, budget, volume, days)
     return budget, count, per_thousand
 
 
@@ -92,7 +98,7 @@ def percent(value):
     return "—" if value is None else f"{value:.1%}"
 
 
-def benchmarks(release, error, limit):
+def benchmarks(release, error, limit, active):
     st.header("Benchmark overview", anchor=False)
     if error:
         st.error("Release verification failed. Results are hidden until the issue is resolved.")
@@ -152,6 +158,8 @@ def benchmarks(release, error, limit):
         relation = "within" if price <= limit else "above"
         st.write(f"The estimated cost is **{relation} your request budget**.")
         st.caption(f"Price version {row.price_version}")
+    if active:
+        download("benchmark", benchmark_report, release, row, prior, limit)
 
 
 def interval(row):
@@ -215,6 +223,7 @@ def leaderboard(release, error):
         f"{sample.conditions} · {sample.workload_sha256[:12]}"
     )
     providers = sorted({r.provider for r in group})
+    selected = []
     if len(providers) > 1:
         selected = st.multiselect("Providers", providers, placeholder="All providers")
         if selected:
@@ -257,13 +266,18 @@ def leaderboard(release, error):
         "Equal values share a rank. Missing values stay unranked. Quality requires "
         "full scoring and reliability requires all requests to be confirmed."
     )
-    st.download_button(
-        "Download rankings",
-        export_csv(release, metric, ranked),
-        file_name="evalbench-rankings.csv",
-        mime="text/csv",
-        on_click="ignore",
-    )
+    try:
+        csv_data = export_csv(release, metric, ranked, selected)
+    except ValueError:
+        st.warning("Narrow the provider selection to download a smaller report.")
+    else:
+        st.download_button(
+            "Download rankings",
+            csv_data,
+            file_name="evalbench-rankings.csv",
+            mime="text/csv",
+            on_click="ignore",
+        )
     if len(group) < 2:
         st.info("Select at least two matching model versions to compare results.")
         return
@@ -281,6 +295,57 @@ def leaderboard(release, error):
             from evalbench.views.lab import render
 
             render(PUBLIC.parent, release, error, (choices[a], choices[b]))
+
+
+def methodology(release, error):
+    st.header("Methodology and reports", anchor=False)
+    if error:
+        st.error("Overview verification failed. Benchmark evidence is unavailable.")
+    elif release is None:
+        st.info("Only planning scenarios are available. No benchmark release is approved.")
+    else:
+        st.caption(f"Release {release.version} · Published {release.published}")
+        with st.expander("Collection details"):
+            st.dataframe(
+                [
+                    {
+                        "Task": r.task,
+                        "Provider": r.provider,
+                        "Model": r.model,
+                        "Revision": r.revision,
+                        "Collected": r.collected,
+                        "Conditions": r.conditions,
+                        "Source": r.source,
+                        "Scorer": r.scorer,
+                        "Price version": r.price_version,
+                        "Workload SHA-256": r.workload_sha256,
+                    }
+                    for r in release.rows
+                ],
+                hide_index=True,
+            )
+    st.write(
+        "Download a report from the view you want to reproduce. "
+        "The planner includes your scenario inputs. The leaderboard uses CSV."
+    )
+    try:
+        guide = (MARK.parents[2] / "METHODOLOGY.md").read_text(encoding="utf-8")
+    except OSError:
+        st.warning("The guide is missing from this checkout.")
+        return
+    intro, *sections = guide.split("\n## ")
+    st.markdown(intro.split("\n", 1)[1])
+    for section in sections:
+        title, body = section.split("\n", 1)
+        with st.expander(title):
+            st.markdown(body)
+    st.download_button(
+        "Download methodology",
+        guide,
+        file_name="METHODOLOGY.md",
+        mime="text/markdown",
+        on_click="ignore",
+    )
 
 
 def main():
@@ -309,7 +374,7 @@ def main():
     except ValueError:
         release, error = None, True
     with plan:
-        budget, count, limit = planner(release)
+        budget, count, limit = planner(release, plan.open)
         st.button("Find a model", on_click=navigate, args=("Recommendations",))
     if guide.open:
         from evalbench.views.recommendations import render as render_recommendations
@@ -319,7 +384,7 @@ def main():
     with overview:
         home(release, error, count, limit)
     with results:
-        benchmarks(release, error, limit)
+        benchmarks(release, error, limit, results.open)
     if board.open:
         with board:
             leaderboard(release, error)
@@ -338,44 +403,9 @@ def main():
 
         with forecasts:
             render_predictions(PUBLIC.parent, release, error)
-    with methods:
-        st.subheader("How to read the results", anchor=False)
-        st.markdown(
-            "- **Quality** is the share of scored requests answered correctly. "
-            "Check how many scheduled requests received a score.\n"
-            "- **Reliability** counts successes among confirmed requests. "
-            "Retries count once per request.\n"
-            "- **Median latency** uses the final attempt of successful requests.\n"
-            "- **Cost** is an estimate for 1,000 requests at the listed price version. "
-            "A dash means the measurement is unavailable.\n"
-            "- **Quality changes** compare fully scored runs with the same model version, "
-            "task, prompts, repetitions, scorer and conditions."
-        )
-        st.subheader("How rankings work", anchor=False)
-        st.write(
-            "Each task uses the latest result per model version. Only matching workloads "
-            "appear together. Higher quality and reliability rank first. Lower latency "
-            "and cost rank first. P95 is the 95th percentile of successful response times."
-        )
-        st.write(
-            "Quality intervals are reviewed 95% bootstrap estimates over distinct prompts. "
-            "A dash means no supported interval was supplied. Rank differences alone "
-            "do not establish statistical significance."
-        )
-        st.subheader("How the planner works", anchor=False)
-        st.markdown(
-            "1. Multiply daily requests by operating days to get monthly volume.\n"
-            "2. Divide the monthly budget by that volume to find the average amount "
-            "available per request.\n"
-            "3. Multiply by 1,000 to compare with quotes for larger batches."
-        )
-        st.write("Displayed amounts are rounded. Actual costs depend on token usage and rates.")
-        st.write(
-            "For model estimates, multiply input and output tokens by their respective "
-            "rates per million, add them and divide by one million. Savings use the "
-            "same workload for both models. INR conversion uses your manual rate."
-        )
-        st.caption("No prompts are sent to model providers. Live evaluation is disabled.")
+    if methods.open:
+        with methods:
+            methodology(release, error)
     st.divider()
     st.caption(f"EvalBench v{__version__}   ·   [View on GitHub]({REPO})")
 

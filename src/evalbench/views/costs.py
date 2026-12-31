@@ -13,6 +13,8 @@ from evalbench.services.pricing import (
     quality_pairs,
     savings,
 )
+from evalbench.services.reports import cost_report
+from evalbench.views.reports import download
 
 
 def money(value, symbol="$"):
@@ -73,9 +75,10 @@ def quality(release, base, alternative):
         "These scores describe the benchmark workload. They do not predict "
         "quality for the token counts above."
     )
+    return task
 
 
-def render(path, release, budget, daily, days):
+def render(path, release, budget, daily, days, active):
     st.subheader("Compare model costs", anchor=False)
     st.caption(
         "Use the same token counts and request volume for both models. "
@@ -157,5 +160,9 @@ def render(path, release, budget, daily, days):
         f"{daily:,} requests per operating day × {days} days per month. "
         "Annual estimates assume 12 identical months."
     )
-    quality(release, base, other)
+    task = quality(release, base, other)
+    if active:
+        download(
+            "costs", cost_report, budget, scenario, catalog, base, other, factor, release, task
+        )
     sources(catalog)

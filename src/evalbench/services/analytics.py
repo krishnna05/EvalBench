@@ -10,6 +10,9 @@ from pathlib import Path
 import duckdb
 import pyarrow.parquet as pq
 
+from evalbench import __version__
+from evalbench.services.reports import METHOD
+
 MAX_BYTES = 25 * 1024 * 1024
 MAX_EXPORT = 1000
 MAX_PAGE = 100
@@ -124,6 +127,8 @@ def load_tables(db, folder):
         "Run counts differ from manifest",
     )
     return dict(
+        app_version=__version__,
+        method=METHOD,
         version=folder.name,
         scope=manifest["scope"],
         scorer=manifest["scorer"],

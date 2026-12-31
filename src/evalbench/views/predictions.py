@@ -4,6 +4,8 @@ import streamlit as st
 
 from evalbench.services import prediction
 from evalbench.services.pricing import MAX_INPUT, load_catalog
+from evalbench.services.reports import report
+from evalbench.views.reports import download
 
 LABELS = {
     "elapsed_ms": "Latency (ms)",
@@ -84,6 +86,7 @@ def render(folder, release, error):
             col.caption(f"90% prediction interval {interval[0]:,.1f}–{interval[1]:,.1f}")
         else:
             col.caption("No validated interval")
+    cost = catalog = None
     if inputs is not None:
         try:
             catalog = load_catalog(folder.parent / "configs/pricing.toml")
@@ -99,6 +102,29 @@ def render(folder, release, error):
             st.caption(
                 f"{catalog.version} · Standard uncached text, excluding tools and taxes."
             )
+    download(
+        "prediction",
+        report,
+        "prediction",
+        dict(task=task, characters=chars, utf8_bytes=size, words=words, input_tokens=inputs),
+        dict(
+            estimates={
+                k: dict(value=v, interval_90=interval) for k, (v, interval) in results.items()
+            },
+            usd_per_request=cost,
+        ),
+        release=release,
+        sources=dict(
+            identity=bundle["identity"],
+            source=bundle["source"],
+            conditions=bundle["conditions"],
+            predictor_sha256=prediction.APPROVED_SHA256,
+            training_report_sha256=bundle["report_sha256"],
+            catalog=catalog.version if catalog else None,
+        ),
+        limits="Estimates apply only to the recorded conditions. "
+        "They are not measurements or a billing guarantee.",
+    )
     st.subheader("What influenced the model?", anchor=False)
     for key in results:
         with st.expander(LABELS[key]):
