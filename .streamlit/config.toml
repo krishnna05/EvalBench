@@ -1,6 +1,10 @@
 [browser]
 gatherUsageStats = false
 
+[logger]
+# Skip the startup banner and its external IP lookup.
+hideWelcomeMessage = true
+
 [server]
 headless = true
 
