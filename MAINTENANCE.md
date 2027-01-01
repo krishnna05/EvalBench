@@ -1,5 +1,28 @@
 # Maintaining EvalBench
 
+## Reproduce the development environment
+
+From a clean Python 3.12 or 3.13 virtual environment at the repository root, run
+
+```sh
+python -m pip install -r requirements-dev.txt -r requirements-training.txt
+python -m pip check
+python -m ruff check .
+python -m ruff format --check .
+python -m coverage run -m pytest -q
+python -m coverage report
+```
+
+The training install enables the optional model tests. Reinstall after changing the package. Each requirements file selects extras from `pyproject.toml` and shares `constraints.txt`. Constraints pin versions without installing unrelated packages.
+
+To refresh the pins, review the direct requirements first, then run the following with uv 0.14.0 and review the diff.
+
+```sh
+uv pip compile pyproject.toml --all-extras --universal --python-version 3.12 --no-annotate --no-header --upgrade --output-file constraints.txt
+```
+
+Repeat the clean dashboard, data and development installs before merging. The hosted app and Docker build use pip and do not require uv.
+
 ## Check the running version
 
 Record the Git revision with `git rev-parse HEAD`, the footer version and the release ID before changing anything. The package version can span multiple commits. Home shows the newest collection age across the release. Individual results may be older. Check Methodology for exact dates, models and revisions. The planner's Rates and assumptions section dates the catalog review. Ages use UTC calendar days. A future date warrants a clock and metadata check.

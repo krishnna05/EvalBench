@@ -7,7 +7,7 @@ This is a small, public set of original synthetic prompts and reference answers 
 From the repository root in a clean Python 3.12 environment run
 
 ```sh
-python -m pip install . -r requirements-data.txt
+python -m pip install -r requirements-data.txt
 python -m evalbench.pipelines.prompts
 python -m evalbench.pipelines.prompts --prepare
 ```
@@ -68,7 +68,7 @@ The fixture uses artificial timestamps, answers and timings. Neither mode export
 
 ## Query a local snapshot
 
-Install `requirements.txt` and stage the fixture above. Use only trusted local snapshots that remain unchanged while open. The service verifies file sizes, checksums, scope and row counts against the manifest. A matching manifest cannot establish publication rights or authenticity.
+Install with `python -m pip install -c constraints.txt ".[analytics]"` and stage the fixture above. Use only trusted local snapshots that remain unchanged while open. The service verifies file sizes, checksums, scope and row counts against the manifest. A matching manifest cannot establish publication rights or authenticity.
 
 ```python
 from pathlib import Path

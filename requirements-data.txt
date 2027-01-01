@@ -1,2 +1,2 @@
-# Shared Parquet dependency for offline preparation and analytics.
-pyarrow==26.0.1
+-c constraints.txt
+.[data]

@@ -1,6 +1,2 @@
-.
-streamlit==1.69.0
-pillow==13.0.0
-duckdb==1.4.4
-numpy==2.5.5
--r requirements-data.txt
+-c constraints.txt
+.[dashboard]

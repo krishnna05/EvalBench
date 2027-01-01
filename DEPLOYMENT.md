@@ -4,7 +4,7 @@ The preview runs as one Streamlit process. The public budget planner uses visito
 
 ## Preflight
 
-1. Follow [local setup](README.md#local-setup) and run the tests. In a separate clean Python 3.12 environment install only `requirements.txt`. It installs the local `evalbench` package, Streamlit, DuckDB and PyArrow. The preview does not load local snapshots.
+1. Follow [local setup](README.md#local-setup) and run the tests. In a separate clean Python 3.12 environment install only `requirements.txt`. It installs the dashboard and its dependencies. DuckDB and training tools stay in offline environments.
 2. Run `python -m streamlit run streamlit_app.py` from the repository root. Check `/_stcore/health` for `ok`, then test both Home actions and all tabs. A $60 budget with 500 requests daily over 20 days should yield $6 per 1,000 requests on the planner and Home.
 3. Review changes and GitHub Actions. Under repository settings, protect main with a required pull request and both Python matrix checks after they have run. Verify enforcement before relying on it. Connected main pushes can trigger updates immediately.
 

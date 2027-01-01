@@ -1,7 +1,7 @@
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp
 WORKDIR /app
-COPY pyproject.toml README.md requirements.txt requirements-data.txt ./
+COPY pyproject.toml README.md requirements.txt constraints.txt ./
 COPY src/ src/
 RUN python -m pip install --no-cache-dir -r requirements.txt && python -m pip check
 COPY .streamlit/config.toml .streamlit/config.toml

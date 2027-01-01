@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
       - name: Prepare reviewed prompts offline
         run: |
-          python -m pip install . -r requirements-data.txt
+          python -m pip install -r requirements-data.txt
           python -m evalbench.pipelines.prompts
           python -m evalbench.pipelines.prompts --prepare
       - name: Reproduce synthetic evaluation snapshot offline

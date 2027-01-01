@@ -8,7 +8,21 @@ version = "0.1.0.dev1"
 description = "LLM evaluation, predictive analytics and cost intelligence"
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
-dependencies = []
+
+[project.optional-dependencies]
+dashboard = ["streamlit==1.69.0", "pillow==13.0.0", "numpy==2.5.5"]
+data = ["pyarrow==26.0.1"]
+analytics = ["duckdb==1.4.4", "pyarrow==26.0.1"]
+dev = ["pytest==9.2.0", "ruff==0.13.2", "coverage"]
+training = [
+    "numpy==2.5.5",
+    "pyarrow==26.0.1",
+    "scikit-learn==1.7.2",
+    "scipy",
+    "threadpoolctl",
+    "xgboost-cpu==3.0.4 ; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "xgboost==3.0.4 ; sys_platform != 'linux' or platform_machine != 'x86_64'",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -18,6 +32,10 @@ namespaces = false
 [tool.ruff]
 target-version = "py312"
 line-length = 96
+extend-exclude = [".tools"]
+
+[tool.coverage.run]
+source = ["evalbench", "streamlit_app"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
