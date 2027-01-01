@@ -1,5 +1,6 @@
 """Read-only checks for a clean checkout. Never print matched credentials."""
 
+import argparse
 import re
 import subprocess
 from pathlib import Path
@@ -75,5 +76,8 @@ def validate_public():
 
 
 if __name__ == "__main__":
-    scan_history()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--public-only", action="store_true", help="Check a packaged dashboard")
+    if not parser.parse_args().public_only:
+        scan_history()
     validate_public()

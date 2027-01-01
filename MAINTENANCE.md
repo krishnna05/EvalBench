@@ -60,11 +60,13 @@ Retry buttons rerun the app with the current scenario. If a problem persists, re
 ## Qualify a candidate
 
 1. Start with a clean full checkout and the installed project. Run `python checks/audit.py`. It scans blobs reachable from HEAD for selected credential patterns and private paths, rejects large blobs and checks the working dashboard against the approval pins. Review the diff, licenses, ignore rules and permissions separately. The pattern check can miss secrets.
-2. Run the Linux CI matrix and dataset workflow for the candidate revision. Audit the resolved public dependencies of both the runtime image and test environment with pip-audit in a separate environment. Exclude the local EvalBench package from registry lookups. Track unresolved advisories, including [Pillow ImageMath](https://advisories.gitlab.com/pypi/pillow/CVE-2026-137940/). Recheck Pillow when a patched release is available.
+2. Verify both workflows on the candidate revision. The Linux matrix requires 90% statement coverage. The dataset job scans full Git history. The dashboard job builds and tests the read-only container, including the public files actually shipped. In a separate environment install `pip-audit==2.10.1` and run `python checks/dependencies.py --release` before tagging. It scans all platform pins in `constraints.txt`. Also audit the installed image and development environments for any packages outside these pins.
+
+   Branch checks warn on [Pillow ImageMath](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) only for Pillow 13.0.0 while the feed lists no fix. The app uses a fixed SVG and does not call ImageMath. Reassess before adding image processing. New findings, incomplete audits and an available fix fail CI. Tags matching `v*` use strict mode and fail on any finding. Update the pin and remove the exception when a fix ships. These checks report status and do not publish a release.
 3. Use the commands below from a POSIX shell with Docker, Node and an unused local port 8501. Reserve the Compose project name `evalbench-qualify` for this check. The restart option restarts that project's dashboard. For a running preview without a restart, omit the flag.
 
 ```sh
-npm install --prefix .tools/qualify --no-save --ignore-scripts playwright@1.56.1 axe-core@4.10.3
+npm install --prefix .tools/qualify --no-save --ignore-scripts playwright@1.66.1 axe-core@4.14.1
 .tools/qualify/node_modules/.bin/playwright install chromium --only-shell
 docker compose -p evalbench-qualify up --build --wait -d
 NODE_PATH="$PWD/.tools/qualify/node_modules" node checks/browser.cjs --restart
