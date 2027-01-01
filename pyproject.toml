@@ -37,6 +37,10 @@ extend-exclude = [".tools"]
 [tool.coverage.run]
 source = ["evalbench", "streamlit_app"]
 
+[tool.coverage.report]
+fail_under = 90
+precision = 2
+
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
 
