@@ -30,6 +30,12 @@ Check that increasing the quality weight can change the top choice without chang
 
 ## Public benchmark overview
 
+Before staging a public file, review the source outside Git. Record the versioned source ID in `APPROVED_SOURCES` in `src/evalbench/services/publication.py` only after confirming the rights for that version. The registry starts empty. An `Approval()` entry permits aggregate results only. The IDs `pilot-v1`, `fixture` and `synthetic` are always excluded. Offline collection and training permissions remain separate.
+
+For historical records, set `history_license` to the exact reviewed license label. Grant individual `text_fields` only when redistribution is permitted. The file may request fewer fields. Predictor publication requires its own `predictor=True` approval. Each artifact still requires its own digest. The loaders reject unexpected fields and duplicate JSON keys.
+
+Run `python checks/audit.py` from a full checkout before pushing. Review every allowed value for sensitive content and verify source provenance manually. Validation in CI happens after upload and cannot prevent disclosure through Git history.
+
 The preview ships without a release. Home and Benchmarks continue to show the visitor's budget target. The app never searches private run or snapshot folders. Missing or invalid approved data hides results and leaves the planner usable.
 
 Publication requires separate approval. Review the aggregate-only `dashboard/overview.json` and pin its exact SHA-256 in `evalbench.services.overview.APPROVED_SHA256` in the same change. Review provenance, redistribution rights, pricing and calculations before pinning. Never relabel pilot or fixture data as public.

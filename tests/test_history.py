@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from evalbench.services import history, overview
+from evalbench.services import history, overview, publication
 
 APP = Path(__file__).resolve().parents[1] / "streamlit_app.py"
 RESULT = overview.Result(
@@ -33,7 +33,9 @@ RELEASE = overview.Release("demo", "2025-01-02", (RESULT,))
 
 
 @pytest.fixture
-def document():
+def document(monkeypatch):
+    policy = publication.Approval("Test only", frozenset(history.TEXT_FIELDS))
+    monkeypatch.setattr(publication, "APPROVED_SOURCES", {"test": policy})
     records = [
         dict(
             id=f"r{i}",
@@ -163,6 +165,39 @@ def test_distribution_and_correlation(document):
     assert history.correlation(rows[:2], "input_tokens", "elapsed_ms") == (2, None)
     with pytest.raises(ValueError, match="summary"):
         history.parse_history(document, replace(RELEASE, rows=(replace(RESULT, correct=0),)))
+
+
+@pytest.mark.parametrize(
+    "policy",
+    [
+        publication.Approval(),
+        publication.Approval("Test only", frozenset({"prompt"})),
+        publication.Approval("Different license", frozenset(history.TEXT_FIELDS)),
+    ],
+)
+def test_history_cannot_grant_itself_rights(tmp_path, monkeypatch, document, policy):
+    monkeypatch.setitem(publication.APPROVED_SOURCES, "test", policy)
+    pin(tmp_path, monkeypatch, document)
+    with pytest.raises(ValueError, match="verify"):
+        history.load_history(tmp_path, RELEASE)
+
+
+@pytest.mark.parametrize("location", ["root", "license", "unused", "duplicate", "disabled"])
+def test_hidden_history_fields(tmp_path, monkeypatch, document, location):
+    rights = document["sources"]["test"]
+    if location == "root":
+        document["response"] = "private"
+    elif location == "license":
+        rights["prompt"] = "private"
+    elif location == "unused":
+        document["sources"]["unused"] = rights
+    elif location == "duplicate":
+        rights["text_fields"].append("prompt")
+    else:
+        document.update(publish_text=False, texts={})
+    pin(tmp_path, monkeypatch, document)
+    with pytest.raises(ValueError, match="verify"):
+        history.load_history(tmp_path, RELEASE)
 
 
 def explorer(monkeypatch, release):

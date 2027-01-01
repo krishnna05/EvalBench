@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from evalbench.services import overview
+from evalbench.services import overview, publication
 
 APP = Path(__file__).resolve().parents[1] / "streamlit_app.py"
 ROW = dict(
@@ -32,6 +32,7 @@ ROW = dict(
 
 
 def approved(tmp_path, monkeypatch, examples, **changes):
+    monkeypatch.setattr(publication, "APPROVED_SOURCES", {"example": publication.Approval()})
     doc = dict(
         schema="overview-v1",
         version="example",
@@ -69,6 +70,10 @@ def test_no_fallback(tmp_path, monkeypatch):
         {"scope": "private"},
         {"publish_results": False},
         {"publish_text": True},
+        {"response": "private"},
+        {"rows": [dict(ROW, source="unknown")]},
+        {"rows": [dict(ROW, prompt="private")]},
+        {"published": "20250103"},
         {"rows": [ROW, ROW]},
         {"rows": [dict(ROW, correct=11)]},
         {"rows": [dict(ROW, median_ms=-1)]},
@@ -80,6 +85,23 @@ def test_no_fallback(tmp_path, monkeypatch):
 def test_reject_bad_release(tmp_path, monkeypatch, changes):
     path = approved(tmp_path, monkeypatch, [ROW], **changes)
     with pytest.raises(ValueError):
+        overview.load_release(path)
+
+
+@pytest.mark.parametrize("source", ["pilot-v1", "fixture", "synthetic"])
+def test_reserved_sources_cannot_be_approved(tmp_path, monkeypatch, source):
+    path = approved(tmp_path, monkeypatch, [dict(ROW, source=source)])
+    monkeypatch.setitem(publication.APPROVED_SOURCES, source, publication.Approval())
+    with pytest.raises(ValueError, match="verify"):
+        overview.load_release(path)
+
+
+def test_duplicate_nested_field(tmp_path, monkeypatch):
+    path = approved(tmp_path, monkeypatch, [ROW])
+    raw = path.read_bytes().replace(b'"source":', b'"source":"pilot-v1","source":')
+    path.write_bytes(raw)
+    monkeypatch.setattr(overview, "APPROVED_SHA256", hashlib.sha256(raw).hexdigest())
+    with pytest.raises(ValueError, match="verify"):
         overview.load_release(path)
 
 

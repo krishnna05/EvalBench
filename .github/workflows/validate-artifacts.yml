@@ -24,6 +24,8 @@ jobs:
           python -m pip install -r requirements-data.txt
           python -m evalbench.pipelines.prompts
           python -m evalbench.pipelines.prompts --prepare
+      - name: Check public files and source permissions
+        run: python -c "from checks.audit import validate_public; validate_public()"
       - name: Reproduce synthetic evaluation snapshot offline
         run: |
           python -m evalbench.pipelines.snapshot --fixture --version fixture-v1

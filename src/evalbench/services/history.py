@@ -1,7 +1,5 @@
 """Read only independently reviewed, public historical records."""
 
-import hashlib
-import json
 import math
 import re
 import statistics
@@ -11,6 +9,7 @@ from pathlib import Path
 
 from evalbench.services import overview
 from evalbench.services.overview import Release
+from evalbench.services.publication import approval, check_fields, read_pinned
 
 APPROVED_SHA256: str | None = None
 TEXT_FIELDS = ("prompt", "reference", "response")
@@ -83,6 +82,9 @@ def parse_reviews(items, release, groups):
     if not isinstance(items, list) or len(items) > 1000:
         raise ValueError("Invalid comparison list")
     for item in items:
+        check_fields(item, {"summaries", "independent_prompts", "exchangeable"})
+        if not isinstance(item["summaries"], list):
+            raise ValueError("Invalid summary pair")
         a, b = item["summaries"]
         metrics = item["exchangeable"]
         if (
@@ -94,6 +96,7 @@ def parse_reviews(items, release, groups):
             or release.rows[a].workload != release.rows[b].workload
             or item["independent_prompts"] is not True
             or not isinstance(metrics, list)
+            or len(metrics) != len(set(metrics))
             or not set(metrics).issubset(ENDPOINTS)
         ):
             raise ValueError("Invalid comparison review")
@@ -105,11 +108,28 @@ def parse_reviews(items, release, groups):
 
 
 def parse_history(doc, release):
+    check_fields(
+        doc,
+        {
+            "schema",
+            "scope",
+            "version",
+            "publish_results",
+            "publish_text",
+            "sources",
+            "records",
+            "texts",
+            "overview_sha256",
+        },
+        {"comparisons"},
+    )
     if (
         doc["schema"] != "history-v1"
         or doc["scope"] != "public"
         or doc["publish_results"] is not True
         or doc["version"] != release.version
+        or not isinstance(doc["sources"], dict)
+        or not isinstance(doc["records"], list)
         or not 1 <= len(doc["records"]) <= 5000
     ):
         raise ValueError("Unapproved history")
@@ -121,26 +141,36 @@ def parse_history(doc, release):
     for row in records:
         row.validate(release)
         source = release.rows[row.summary].source
-        rights = doc["sources"][source]
-        license_name = rights["license"]
-        if (
-            source == "pilot-v1"
-            or rights["publish_results"] is not True
-            or not isinstance(license_name, str)
-            or not license_name.strip()
-            or len(license_name) > 300
-            or not license_name.isprintable()
-            or not isinstance(rights["text_fields"], list)
-            or not set(rights["text_fields"]).issubset(TEXT_FIELDS)
-        ):
-            raise ValueError("Source approval missing")
-        licenses[source] = license_name
+        if source not in licenses:
+            policy = approval(source)
+            rights = doc["sources"].get(source)
+            check_fields(rights, {"license", "publish_results", "text_fields"})
+            license_name = rights["license"]
+            fields = rights["text_fields"]
+            if (
+                rights["publish_results"] is not True
+                or not isinstance(license_name, str)
+                or not license_name.strip()
+                or len(license_name) > 300
+                or not license_name.isprintable()
+                or license_name != policy.history_license
+                or not isinstance(fields, list)
+                or len(fields) != len(set(fields))
+                or not set(fields).issubset(TEXT_FIELDS)
+                or not set(fields).issubset(policy.text_fields)
+                or (fields and doc["publish_text"] is not True)
+            ):
+                raise ValueError("Source approval missing")
+            licenses[source] = license_name
         key = row.summary, row.prompt_id, row.repetition
         if key in seen or row.id in by_id:
             raise ValueError("Duplicate record")
         seen.add(key)
         by_id[row.id] = row
         groups[row.summary].append(row)
+
+    if licenses.keys() != doc["sources"].keys():
+        raise ValueError("Unused source declaration")
 
     # A public selection can be smaller than its source run, but cannot exceed it.
     for index, rows in groups.items():
@@ -185,11 +215,7 @@ def load_history(folder: Path, release: Release | None):
     if APPROVED_SHA256 is None or release is None:
         return None
     try:
-        with (folder / "history.json").open("rb") as stream:
-            raw = stream.read(4_000_001)
-        if len(raw) > 4_000_000 or hashlib.sha256(raw).hexdigest() != APPROVED_SHA256:
-            raise ValueError("History checksum mismatch")
-        doc = json.loads(raw)
+        doc = read_pinned(folder / "history.json", APPROVED_SHA256, 4_000_000)
         if not overview.APPROVED_SHA256 or doc["overview_sha256"] != overview.APPROVED_SHA256:
             raise ValueError("Overview mismatch")
         return parse_history(doc, release)

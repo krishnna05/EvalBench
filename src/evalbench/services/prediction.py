@@ -1,7 +1,5 @@
 """Read-only inference for bounded numeric trees. No executable model formats."""
 
-import hashlib
-import json
 import math
 import re
 from decimal import Decimal
@@ -9,6 +7,7 @@ from pathlib import Path
 
 from evalbench.pipelines.prompts import TASKS
 from evalbench.services.pricing import MAX_INPUT, MAX_OUTPUT, UNIT
+from evalbench.services.publication import approval, check_fields, read_pinned
 
 FEATURES = ("characters", "utf8_bytes", "words", *TASKS)
 TARGETS = ("elapsed_ms", "output_tokens", "failure")
@@ -54,6 +53,11 @@ def evaluate(model, x, target):
 
 
 def validate_model(model, target):
+    check_fields(
+        model,
+        {"kind", "bias", "trees", "loss", "baseline", "prompts", "importance", "bounds"},
+        {"calibration_reviewed"} if target == "failure" else {"intervals"},
+    )
     if (
         model["kind"] not in ("forest", "boost")
         or not number(model["bias"], -1e12)
@@ -73,23 +77,24 @@ def validate_model(model, target):
         raise ValueError("Invalid Brier score")
     for tree in model["trees"]:
         check_tree(tree, 0 if forest else -1e12, 1 if forest and target == "failure" else 1e12)
-    if set(model["importance"]) != set(IMPORTANCE) or not all(
-        number(v, -1e12) for v in model["importance"].values()
-    ):
+    check_fields(model["importance"], set(IMPORTANCE))
+    if not all(number(v, -1e12) for v in model["importance"].values()):
         raise ValueError("Invalid permutation importance")
-    if not model["bounds"] or not set(model["bounds"]).issubset(TASKS):
+    check_fields(model["bounds"], set(), TASKS)
+    if not model["bounds"]:
         raise ValueError("Unsupported tasks")
     for bounds in model["bounds"].values():
-        if len(bounds) != 3:
+        if not isinstance(bounds, list) or len(bounds) != 3:
             raise ValueError("Invalid bounds")
         for (low, high), limit in zip(bounds, (2048, 8192, 2048), strict=True):
             if type(low) is not int or type(high) is not int or not 1 <= low <= high <= limit:
                 raise ValueError("Invalid feature range")
-    for task, evidence in model.get("intervals", {}).items():
+    intervals = model.get("intervals", {})
+    check_fields(intervals, set(), model["bounds"])
+    for evidence in intervals.values():
+        check_fields(evidence, {"independent", "coverage", "prompts", "radius"})
         if (
-            target == "failure"
-            or task not in model["bounds"]
-            or evidence["independent"] is not True
+            evidence["independent"] is not True
             or not number(evidence["radius"])
             or evidence["radius"] == 0
             or not number(evidence["coverage"], 0.9, 1)
@@ -103,11 +108,23 @@ def load_bundle(path: Path, release):
     if APPROVED_SHA256 is None or release is None:
         return None
     try:
-        with path.open("rb") as stream:
-            raw = stream.read(MAX_SIZE + 1)
-        if len(raw) > MAX_SIZE or hashlib.sha256(raw).hexdigest() != APPROVED_SHA256:
-            raise ValueError("Unverified artifact")
-        doc = json.loads(raw)
+        doc = read_pinned(path, APPROVED_SHA256, MAX_SIZE)
+        check_fields(
+            doc,
+            {
+                "schema",
+                "scope",
+                "publish",
+                "release",
+                "identity",
+                "source",
+                "source_scope",
+                "conditions",
+                "features",
+                "report_sha256",
+                "models",
+            },
+        )
         if (
             doc["schema"] != "predictor-v1"
             or doc["scope"] != "public"
@@ -129,7 +146,7 @@ def load_bundle(path: Path, release):
             and r.source == doc["source"]
             and r.conditions == doc["conditions"]
         }
-        if not supported or doc["source"] == "pilot-v1":
+        if not supported or approval(doc["source"]).predictor is not True:
             raise ValueError("Unknown release scope")
         for target, model in doc["models"].items():
             validate_model(model, target)

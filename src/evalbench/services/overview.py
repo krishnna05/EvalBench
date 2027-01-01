@@ -1,12 +1,12 @@
 """Public aggregate summaries. Never fall back to private snapshot directories."""
 
-import hashlib
-import json
 import math
 import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+
+from evalbench.services.publication import approval, check_fields, read_pinned
 
 # Pin the exact bytes in code review when a public release is approved.
 APPROVED_SHA256: str | None = None
@@ -147,24 +147,36 @@ def load_release(path: Path) -> Release | None:
     if APPROVED_SHA256 is None:
         return None
     try:
-        with path.open("rb") as handle:
-            raw = handle.read(1_000_001)
-        if len(raw) > 1_000_000 or hashlib.sha256(raw).hexdigest() != APPROVED_SHA256:
-            raise ValueError("Unexpected release bytes")
-        doc = json.loads(raw)
+        doc = read_pinned(path, APPROVED_SHA256, 1_000_000)
+        check_fields(
+            doc,
+            {
+                "schema",
+                "scope",
+                "version",
+                "published",
+                "publish_results",
+                "publish_text",
+                "rows",
+            },
+        )
         if (
             doc["schema"] != "overview-v1"
             or doc["scope"] != "public"
             or doc["publish_results"] is not True
             or doc["publish_text"] is not False
             or not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,63}", doc["version"])
+            or not isinstance(doc["rows"], list)
             or not 1 <= len(doc["rows"]) <= 1000
         ):
             raise ValueError("Unsupported public release")
         published = date.fromisoformat(doc["published"])
+        if published.isoformat() != doc["published"]:
+            raise ValueError("Invalid publication date")
         rows = tuple(Result(**item) for item in doc["rows"])
         keys = set()
         for row in rows:
+            approval(row.source)
             row.validate(published)
             key = row.task, row.identity, row.collected
             if key in keys:

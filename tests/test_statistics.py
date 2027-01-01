@@ -5,10 +5,16 @@ import numpy as np
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from evalbench.services import history, overview
+from evalbench.services import history, overview, publication
 from evalbench.services.statistics import compare, holm, sign_test
 
 APP = Path(__file__).resolve().parents[1] / "streamlit_app.py"
+
+
+@pytest.fixture(autouse=True)
+def approve_sample(monkeypatch):
+    policy = publication.Approval(history_license="Example")
+    monkeypatch.setattr(publication, "APPROVED_SOURCES", {"sample": policy})
 
 
 def example():
@@ -54,6 +60,7 @@ def example():
                 )
     doc = dict(
         schema="history-v1",
+        overview_sha256="a" * 64,
         scope="public",
         version="v1",
         publish_results=True,
@@ -111,6 +118,13 @@ def test_unsupported():
     )
     q = compare(small, replace(data, records=data.records[:48]), 0, 1)[0]
     assert q.interval is None and "Fewer" in q.note
+
+
+def test_review_rejects_unused_fields():
+    release, _ = example()
+    review = dict(summaries=[0, 1], independent_prompts=True, exchangeable=[], prompt="hidden")
+    with pytest.raises(ValueError):
+        history.parse_reviews([review], release, {0, 1})
 
 
 def test_malformed_pairs():

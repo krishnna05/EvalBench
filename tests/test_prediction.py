@@ -8,7 +8,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from evalbench.pipelines import export, features, train
-from evalbench.services import overview, prediction, pricing
+from evalbench.services import overview, prediction, pricing, publication
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = pricing.load_catalog(ROOT / "configs/pricing.toml")
@@ -37,7 +37,9 @@ RELEASE = overview.Release("v1", "2026-05-03", (RESULT,))
 
 
 @pytest.fixture
-def bundle():
+def bundle(monkeypatch):
+    policy = publication.Approval(predictor=True)
+    monkeypatch.setattr(publication, "APPROVED_SOURCES", {"sample": policy})
     models = {}
     for key, value in zip(prediction.TARGETS, (80, 250, 0.2), strict=True):
         models[key] = dict(
@@ -153,6 +155,23 @@ def test_reject(tmp_path, monkeypatch, bundle, issue):
         path.write_bytes(b"changed")
     if issue == "missing":
         path.unlink()
+    with pytest.raises(ValueError, match="verification"):
+        prediction.load_bundle(path, RELEASE)
+
+
+@pytest.mark.parametrize("location", ["root", "model", "interval", "policy"])
+def test_predictor_publication(tmp_path, monkeypatch, bundle, location):
+    path = tmp_path / "predictor.json"
+    model = bundle["models"]["elapsed_ms"]
+    if location == "policy":
+        monkeypatch.setitem(publication.APPROVED_SOURCES, "sample", publication.Approval())
+    elif location == "root":
+        bundle["prompt"] = "private"
+    elif location == "model":
+        model["response"] = "private"
+    else:
+        model["intervals"]["arithmetic"]["reference"] = "private"
+    pin(path, bundle, monkeypatch)
     with pytest.raises(ValueError, match="verification"):
         prediction.load_bundle(path, RELEASE)
 
