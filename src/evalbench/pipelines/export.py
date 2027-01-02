@@ -23,7 +23,7 @@ def forest_node(tree, i, classification):
     if tree.children_left[i] == -1:
         values = tree.value[i, 0]
         return float(values[1] / values.sum() if classification else values[0])
-    # All six inputs are integers. Translate sklearn's <= into strict <.
+    # All inputs are integers. Translate sklearn's <= into strict <.
     return [
         int(tree.feature[i]),
         math.floor(tree.threshold[i]) + 1,
@@ -131,7 +131,7 @@ def stage(root, name):
     source = report["source"]
     if source["scope"] == "synthetic":
         rows, provenance = features.synthetic()
-        identity = ["fixture", "exercise", "v2"]
+        identity = ["fixture", "exercise", "v3"]
         conditions = "synthetic"
     elif source["scope"] == "private":
         rows, provenance = features.private(

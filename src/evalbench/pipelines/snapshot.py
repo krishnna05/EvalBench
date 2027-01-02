@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from evalbench.pipelines.evaluation import SCORER, evaluate, require
+from evalbench.pipelines.evaluation import SCORER, SCORER_V2, evaluate, require
 from evalbench.pipelines.prompts import ID, load_prompts
 from evalbench.pipelines.runner import Plan, initialize
 
@@ -116,6 +116,12 @@ def build(root, folder, version, runs, synthetic):
             meta, observations, attempts = evaluate(root, db)
         source = meta["config"]["source"]
         manifest["sources"][source] = registry["sources"][source]
+        if registry["sources"][source]["schema_version"] == 2:
+            manifest["scorer"] = SCORER_V2
+        require(
+            len({s["schema_version"] for s in manifest["sources"].values()}) == 1,
+            "Use separate snapshots for different scoring versions",
+        )
         manifest["runs"][name] = meta
         for table, rows in (("observations", observations), ("attempts", attempts)):
             tables[table].extend(dict(run_id=name, **row) for row in rows)

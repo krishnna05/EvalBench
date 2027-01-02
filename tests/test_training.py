@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from evalbench.pipelines import features, runner, train
+from evalbench.pipelines.prompts import V1_TASKS
 from evalbench.pipelines.providers import Result
 from evalbench.pipelines.snapshot import stage
 
@@ -20,7 +21,7 @@ def test_request_only():
     b = features.example(
         dict(prompt, reference="later"), dict(outcome, status="failed"), "train"
     )
-    assert a.x == b.x == (3, 3, 2, 1, 0, 0)
+    assert a.x == b.x == (3, 3, 2, 1, 0, 0, 0)
     assert a.failure == 0 and b.failure == 1 and b.elapsed_ms is b.output_tokens is None
     for status in ("pending", "unknown"):
         assert features.example(prompt, {"status": status}, "test").failure is None
@@ -63,7 +64,7 @@ def test_private_gate_and_temporal_run(tmp_path, monkeypatch):
     folder.mkdir(parents=True)
     lines = ["prompt_id,family_id,split,task,prompt,reference"]
     for split in features.SPLITS:
-        for task in features.TASKS:
+        for task in V1_TASKS:
             key = f"{split}-{task}"
             answer = "1" if task == "arithmetic" else "word"
             lines.append(f"{key},{key},{split},{task},{key} word,{answer}")

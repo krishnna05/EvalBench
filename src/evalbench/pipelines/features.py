@@ -81,7 +81,7 @@ def synthetic():
     rows = []
     for split, n in zip(SPLITS, (240, 90, 90), strict=True):
         for i in range(n):
-            task = TASKS[(i // 3) % 3]
+            task = TASKS[(i // 3) % len(TASKS)]
             prompt = dict(
                 prompt_id=f"{split}-{i}",
                 family_id=f"{split}-family-{i // 3}",
@@ -96,7 +96,7 @@ def synthetic():
                 output_tokens=3 + length // 12 + rng.randrange(6),
             )
             rows.append(example(prompt, row, split))
-    return rows, {"scope": "synthetic", "generator": "exercise-v2", "seed": 731}
+    return rows, {"scope": "synthetic", "generator": "exercise-v3", "seed": 731}
 
 
 def private(root: Path, version: str, run: str, later: str | None):

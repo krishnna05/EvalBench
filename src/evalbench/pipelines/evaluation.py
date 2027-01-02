@@ -7,11 +7,12 @@ from collections import Counter, defaultdict
 from dataclasses import fields
 from datetime import datetime, timedelta
 
-from evalbench.pipelines.prompts import load_prompts
+from evalbench.pipelines.prompts import load_prompts, structured_answer
 from evalbench.pipelines.providers import MAX_BYTES
 from evalbench.pipelines.runner import Plan, run_config
 
 SCORER = "pilot-exact-v1"
+SCORER_V2 = "exact-json-v2"
 RETRYABLE = {
     "timeout",
     "transport",
@@ -51,6 +52,16 @@ def score(task: str, reference: str, response: str) -> int:
         return int(answer.casefold() == reference.casefold())
     if task == "extraction":
         return int(answer == reference)
+    if task == "structured":
+        expected = structured_answer(reference)
+        try:
+            actual = structured_answer(answer)
+        except (ValueError, RecursionError):
+            return 0
+        # Python treats True and 1 as equal. JSON types must match too.
+        return int(
+            actual == expected and all(type(actual[k]) is type(v) for k, v in expected.items())
+        )
     raise ValueError("Unknown scoring task")
 
 
@@ -123,6 +134,7 @@ def evaluate(root, db):
     config = json.loads(raw)
     plan = Plan(**{field.name: config[field.name] for field in fields(Plan)})
     prompts = load_prompts(root, plan.source)
+    scorer = SCORER_V2 if any(p["task"] == "structured" for p in prompts) else SCORER
     require(raw == run_config(plan, prompts), "Run manifest differs from reviewed inputs")
     scheduled = {
         f"{p['prompt_id']}/{rep}": (p, rep)
@@ -163,7 +175,7 @@ def evaluate(root, db):
             require(key in responses, "Missing response")
             row.update(
                 score=score(row["task"], prompt["reference"], responses.pop(key)),
-                scorer_version=SCORER,
+                scorer_version=scorer,
             )
         observations.append(row)
     require(not scheduled and not responses, "Incomplete schedule or unpaired response")

@@ -136,7 +136,7 @@ def test_reject(tmp_path, monkeypatch, bundle, issue):
     elif issue == "weak":
         model["loss"] = model["baseline"]
     elif issue == "bad_index":
-        model["trees"][0][0] = 6
+        model["trees"][0][0] = len(prediction.FEATURES)
     elif issue == "deep":
         for _ in range(5):
             model["trees"][0] = [0, 1, 0, model["trees"][0]]

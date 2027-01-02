@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import io
+import json
 import re
 import tomllib
 import unicodedata
@@ -14,14 +15,31 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 FIELDS = ("prompt_id", "family_id", "split", "task", "prompt", "reference")
-TASKS = ("arithmetic", "extraction", "classification")
+V1_TASKS = ("arithmetic", "extraction", "classification")
+TASKS = (*V1_TASKS, "structured")
 SPLITS = ("train", "validation", "test")
 ID = re.compile(r"[a-z][a-z0-9_-]{0,63}")
 MAX_BYTES = 2_000_000
 
 
-def validate_rows(reader: csv.DictReader) -> list[dict[str, str]]:
-    """Enforce the v1 contract without printing potentially sensitive cell values."""
+def structured_answer(text: str) -> dict:
+    """Accept a single flat object with unique keys and typed scalar values."""
+
+    def unique(pairs):
+        obj = dict(pairs)
+        if not obj or len(obj) != len(pairs) or not all(obj):
+            raise ValueError("Expected unique nonempty keys")
+        return obj
+
+    obj = json.loads(text, object_pairs_hook=unique)
+    if not isinstance(obj, dict) or any(type(v) not in (str, int, bool) for v in obj.values()):
+        raise ValueError("Expected a flat JSON object")
+    return obj
+
+
+def validate_rows(reader: csv.DictReader, version=1) -> list[dict[str, str]]:
+    """Validate the registered task set without printing sensitive cell values."""
+    tasks = {1: V1_TASKS, 2: TASKS}[version]
     if reader.fieldnames != list(FIELDS):
         raise ValueError("Unexpected CSV columns or column order")
     ids, texts = set(), set()
@@ -34,7 +52,7 @@ def validate_rows(reader: csv.DictReader) -> list[dict[str, str]]:
         if not all(ID.fullmatch(row[key]) for key in ("prompt_id", "family_id")):
             raise ValueError(f"Invalid identifier at line {line}")
         task, split = row["task"], row["split"]
-        if task not in TASKS or split not in SPLITS:
+        if task not in tasks or split not in SPLITS:
             raise ValueError(f"Unknown task or split at line {line}")
         prompt, answer = row["prompt"], row["reference"]
         if len(prompt) > 2048 or len(answer) > 256 or not (prompt + answer).isprintable():
@@ -43,6 +61,8 @@ def validate_rows(reader: csv.DictReader) -> list[dict[str, str]]:
             raise ValueError(f"Expected an integer at line {line}")
         if task == "extraction" and answer not in prompt:
             raise ValueError(f"Missing extraction target at line {line}")
+        if task == "structured":
+            structured_answer(answer)
         normalized = " ".join(unicodedata.normalize("NFKC", prompt).casefold().split())
         if row["prompt_id"] in ids or normalized in texts:
             raise ValueError(f"Duplicate ID or prompt at line {line}")
@@ -51,7 +71,7 @@ def validate_rows(reader: csv.DictReader) -> list[dict[str, str]]:
         ids.add(row["prompt_id"])
         texts.add(normalized)
         rows.append(row)
-    if set(product(TASKS, SPLITS)) - {(r["task"], r["split"]) for r in rows}:
+    if set(product(tasks, SPLITS)) - {(r["task"], r["split"]) for r in rows}:
         raise ValueError("Every task must cover all three splits")
     return rows
 
@@ -64,7 +84,7 @@ def load_prompts(root: Path, source: str) -> list[dict[str, str]]:
     record = registry["sources"][source]
     if (
         type(record.get("schema_version")) is not int
-        or record["schema_version"] != 1
+        or record["schema_version"] not in (1, 2)
         or record.get("allow_offline") is not True
         or record.get("publish_text") is not False
         or record.get("publish_results") is not False
@@ -78,7 +98,8 @@ def load_prompts(root: Path, source: str) -> list[dict[str, str]]:
         raw = handle.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES or hashlib.sha256(raw).hexdigest() != record.get("sha256"):
         raise ValueError("Source exceeds size limit or differs from reviewed content")
-    rows = validate_rows(csv.DictReader(io.StringIO(raw.decode("utf-8")), strict=True))
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8")), strict=True)
+    rows = validate_rows(reader, record["schema_version"])
     if len(rows) != record.get("rows"):
         raise ValueError("Row count differs from register")
     return [{"source_id": source, **row} for row in rows]
@@ -90,9 +111,10 @@ def write_parquet(root: Path, source: str) -> Path:
     import pyarrow.parquet as pq
 
     rows = load_prompts(root, source)
+    version = b"prompts-v2" if any(r["task"] == "structured" for r in rows) else b"prompts-v1"
     schema = pa.schema(
         [pa.field(name, pa.string(), nullable=False) for name in ("source_id", *FIELDS)],
-        metadata={b"evalbench.schema": b"prompts-v1", b"scope": b"offline"},
+        metadata={b"evalbench.schema": version, b"scope": b"offline"},
     )
     table = pa.Table.from_pylist(rows, schema=schema)
     target = root / "data/processed" / f"{source}.parquet"
