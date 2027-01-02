@@ -9,6 +9,22 @@ const headings = [
   "Predict performance", "Methodology and reports",
 ];
 
+// A tab can become visible before Streamlit finishes replacing its widgets.
+// Wait for a quiet interval, including reruns triggered by the previous input.
+async function waitForIdle(page) {
+  await page.waitForFunction(() => {
+    const state = document.querySelector('[data-testid="stApp"]')
+      ?.getAttribute("data-test-script-state");
+    if (state !== "notRunning") {
+      delete window.evalbenchIdleSince;
+      return false;
+    }
+    window.evalbenchIdleSince ??= performance.now();
+    return performance.now() - window.evalbenchIdleSince >= 250;
+  }, null, { timeout: 10000 });
+  await page.evaluate(() => { delete window.evalbenchIdleSince; });
+}
+
 async function run() {
   const browser = await chromium.launch();
   const problems = new Set();
@@ -39,12 +55,17 @@ async function run() {
       }
       await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
       const tabs = page.getByRole("tab");
+      await waitForIdle(page);
       assert.equal(await tabs.count(), headings.length);
       for (const [i, name] of headings.entries()) {
         const tab = tabs.nth(i);
+        const label = await tab.innerText();
+        await tab.scrollIntoViewIfNeeded();
         await tab.press("Enter");
-        await page.getByRole("tab", { selected: true, name: await tab.innerText(), exact: true })
-          .waitFor({ timeout: 5000 });
+        const selected = page.getByRole("tab", { selected: true, name: label, exact: true });
+        await selected.waitFor({ timeout: 10000 });
+        await waitForIdle(page);
+        assert.ok(await selected.isVisible(), "Selection changed during rerun: " + label);
         await page.getByRole("heading", { name, exact: true }).waitFor({ timeout: 10000 });
         if (i === 1) {
           const budget = page.getByRole("spinbutton").first();
@@ -53,6 +74,7 @@ async function run() {
           await budget.fill("60");
           await budget.press("Enter");
           await page.getByText("$2.0000", { exact: true }).first().waitFor();
+          await waitForIdle(page);
           console.log(width, "budget rerun (ms)", Math.round(performance.now() - before));
         }
         const report = await page.evaluate(async () => {
