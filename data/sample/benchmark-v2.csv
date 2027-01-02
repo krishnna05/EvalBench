@@ -1,0 +1,401 @@
+prompt_id,family_id,split,task,prompt,reference
+arithmetic-00-00,arithmetic-00,train,arithmetic,A cart holds 32 books. Add 4 books. How many now? Return only the integer.,36
+extraction-00-00,extraction-00,train,extraction,Batch K100 | Shelf R100 | Item T100. Give the shelf. Return only the code.,R100
+classification-00-00,classification-00,train,classification,Stock 10. Reorder below 15. Should we reorder? Reply only yes or no.,yes
+structured-00-00,structured-00,train,structured,"Box Z00 holds 0 pens. Return only a JSON object with keys box (string), pens (integer).","{""box"":""Z00"",""pens"":0}"
+arithmetic-00-01,arithmetic-00,train,arithmetic,A cart holds 49 books. Add 5 books. How many now? Return only the integer.,54
+extraction-00-01,extraction-00,train,extraction,Batch T101 | Shelf K101 | Item R101. Give the shelf. Return only the code.,K101
+classification-00-01,classification-00,train,classification,Stock 17. Reorder below 15. Should we reorder? Reply only yes or no.,no
+structured-00-01,structured-00,train,structured,"Box Z01 holds 7 pens. Return only a JSON object with keys box (string), pens (integer).","{""box"":""Z01"",""pens"":7}"
+arithmetic-00-02,arithmetic-00,train,arithmetic,A cart holds 66 books. Add 6 books. How many now? Return only the integer.,72
+extraction-00-02,extraction-00,train,extraction,Batch R102 | Shelf T102 | Item K102. Give the shelf. Return only the code.,T102
+classification-00-02,classification-00,train,classification,Stock 14. Reorder below 15. Should we reorder? Reply only yes or no.,yes
+structured-00-02,structured-00,train,structured,"Box Z02 holds 14 pens. Return only a JSON object with keys box (string), pens (integer).","{""box"":""Z02"",""pens"":14}"
+arithmetic-00-03,arithmetic-00,train,arithmetic,A cart holds 83 books. Add 7 books. How many now? Return only the integer.,90
+extraction-00-03,extraction-00,train,extraction,Batch K103 | Shelf R103 | Item T103. Give the shelf. Return only the code.,R103
+classification-00-03,classification-00,train,classification,Stock 11. Reorder below 15. Should we reorder? Reply only yes or no.,yes
+structured-00-03,structured-00,train,structured,"Box Z03 holds 21 pens. Return only a JSON object with keys box (string), pens (integer).","{""box"":""Z03"",""pens"":21}"
+arithmetic-00-04,arithmetic-00,train,arithmetic,A cart holds 100 books. Add 8 books. How many now? Return only the integer.,108
+extraction-00-04,extraction-00,train,extraction,Batch T104 | Shelf K104 | Item R104. Give the shelf. Return only the code.,K104
+classification-00-04,classification-00,train,classification,Stock 18. Reorder below 15. Should we reorder? Reply only yes or no.,no
+structured-00-04,structured-00,train,structured,"Box Z04 holds 28 pens. Return only a JSON object with keys box (string), pens (integer).","{""box"":""Z04"",""pens"":28}"
+arithmetic-00-05,arithmetic-00,train,arithmetic,A cart holds 34 books. Add 9 books. How many now? Return only the integer.,43
+extraction-00-05,extraction-00,train,extraction,Batch R105 | Shelf T105 | Item K105. Give the shelf. Return only the code.,T105
+classification-00-05,classification-00,train,classification,Stock 15. Reorder below 15. Should we reorder? Reply only yes or no.,no
+structured-00-05,structured-00,train,structured,"Box Z05 holds 35 pens. Return only a JSON object with keys box (string), pens (integer).","{""box"":""Z05"",""pens"":35}"
+arithmetic-00-06,arithmetic-00,train,arithmetic,A cart holds 51 books. Add 10 books. How many now? Return only the integer.,61
+extraction-00-06,extraction-00,train,extraction,Batch K106 | Shelf R106 | Item T106. Give the shelf. Return only the code.,R106
+classification-00-06,classification-00,train,classification,Stock 12. Reorder below 15. Should we reorder? Reply only yes or no.,yes
+structured-00-06,structured-00,train,structured,"Box Z06 holds 42 pens. Return only a JSON object with keys box (string), pens (integer).","{""box"":""Z06"",""pens"":42}"
+arithmetic-00-07,arithmetic-00,train,arithmetic,A cart holds 68 books. Add 11 books. How many now? Return only the integer.,79
+extraction-00-07,extraction-00,train,extraction,Batch T107 | Shelf K107 | Item R107. Give the shelf. Return only the code.,K107
+classification-00-07,classification-00,train,classification,Stock 19. Reorder below 15. Should we reorder? Reply only yes or no.,no
+structured-00-07,structured-00,train,structured,"Box Z07 holds 2 pens. Return only a JSON object with keys box (string), pens (integer).","{""box"":""Z07"",""pens"":2}"
+arithmetic-00-08,arithmetic-00,train,arithmetic,A cart holds 85 books. Add 12 books. How many now? Return only the integer.,97
+extraction-00-08,extraction-00,train,extraction,Batch R108 | Shelf T108 | Item K108. Give the shelf. Return only the code.,T108
+classification-00-08,classification-00,train,classification,Stock 16. Reorder below 15. Should we reorder? Reply only yes or no.,no
+structured-00-08,structured-00,train,structured,"Box Z08 holds 9 pens. Return only a JSON object with keys box (string), pens (integer).","{""box"":""Z08"",""pens"":9}"
+arithmetic-00-09,arithmetic-00,train,arithmetic,A cart holds 102 books. Add 13 books. How many now? Return only the integer.,115
+extraction-00-09,extraction-00,train,extraction,Batch K109 | Shelf R109 | Item T109. Give the shelf. Return only the code.,R109
+classification-00-09,classification-00,train,classification,Stock 13. Reorder below 15. Should we reorder? Reply only yes or no.,yes
+structured-00-09,structured-00,train,structured,"Box Z09 holds 16 pens. Return only a JSON object with keys box (string), pens (integer).","{""box"":""Z09"",""pens"":16}"
+arithmetic-01-00,arithmetic-01,train,arithmetic,Subtract 4 from 51 twice. What remains? Return only the integer.,43
+extraction-01-00,extraction-01,train,extraction,Route K110 via R110 to T110. Give the origin. Return only the code.,K110
+classification-01-00,classification-01,train,classification,A score of at least 25 passes. Score: 20. Did it pass? Reply only yes or no.,no
+structured-01-00,structured-01,train,structured,"Switch Z10 is on. Return only a JSON object with keys switch (string), enabled (boolean).","{""enabled"":true,""switch"":""Z10""}"
+arithmetic-01-01,arithmetic-01,train,arithmetic,Subtract 5 from 68 twice. What remains? Return only the integer.,58
+extraction-01-01,extraction-01,train,extraction,Route T111 via K111 to R111. Give the origin. Return only the code.,T111
+classification-01-01,classification-01,train,classification,A score of at least 25 passes. Score: 27. Did it pass? Reply only yes or no.,yes
+structured-01-01,structured-01,train,structured,"Switch Z11 is off. Return only a JSON object with keys switch (string), enabled (boolean).","{""enabled"":false,""switch"":""Z11""}"
+arithmetic-01-02,arithmetic-01,train,arithmetic,Subtract 6 from 85 twice. What remains? Return only the integer.,73
+extraction-01-02,extraction-01,train,extraction,Route R112 via T112 to K112. Give the origin. Return only the code.,R112
+classification-01-02,classification-01,train,classification,A score of at least 25 passes. Score: 24. Did it pass? Reply only yes or no.,no
+structured-01-02,structured-01,train,structured,"Switch Z12 is on. Return only a JSON object with keys switch (string), enabled (boolean).","{""enabled"":true,""switch"":""Z12""}"
+arithmetic-01-03,arithmetic-01,train,arithmetic,Subtract 7 from 102 twice. What remains? Return only the integer.,88
+extraction-01-03,extraction-01,train,extraction,Route K113 via R113 to T113. Give the origin. Return only the code.,K113
+classification-01-03,classification-01,train,classification,A score of at least 25 passes. Score: 21. Did it pass? Reply only yes or no.,no
+structured-01-03,structured-01,train,structured,"Switch Z13 is off. Return only a JSON object with keys switch (string), enabled (boolean).","{""enabled"":false,""switch"":""Z13""}"
+arithmetic-01-04,arithmetic-01,train,arithmetic,Subtract 8 from 36 twice. What remains? Return only the integer.,20
+extraction-01-04,extraction-01,train,extraction,Route T114 via K114 to R114. Give the origin. Return only the code.,T114
+classification-01-04,classification-01,train,classification,A score of at least 25 passes. Score: 28. Did it pass? Reply only yes or no.,yes
+structured-01-04,structured-01,train,structured,"Switch Z14 is on. Return only a JSON object with keys switch (string), enabled (boolean).","{""enabled"":true,""switch"":""Z14""}"
+arithmetic-01-05,arithmetic-01,train,arithmetic,Subtract 9 from 53 twice. What remains? Return only the integer.,35
+extraction-01-05,extraction-01,train,extraction,Route R115 via T115 to K115. Give the origin. Return only the code.,R115
+classification-01-05,classification-01,train,classification,A score of at least 25 passes. Score: 25. Did it pass? Reply only yes or no.,yes
+structured-01-05,structured-01,train,structured,"Switch Z15 is off. Return only a JSON object with keys switch (string), enabled (boolean).","{""enabled"":false,""switch"":""Z15""}"
+arithmetic-01-06,arithmetic-01,train,arithmetic,Subtract 10 from 70 twice. What remains? Return only the integer.,50
+extraction-01-06,extraction-01,train,extraction,Route K116 via R116 to T116. Give the origin. Return only the code.,K116
+classification-01-06,classification-01,train,classification,A score of at least 25 passes. Score: 22. Did it pass? Reply only yes or no.,no
+structured-01-06,structured-01,train,structured,"Switch Z16 is on. Return only a JSON object with keys switch (string), enabled (boolean).","{""enabled"":true,""switch"":""Z16""}"
+arithmetic-01-07,arithmetic-01,train,arithmetic,Subtract 11 from 87 twice. What remains? Return only the integer.,65
+extraction-01-07,extraction-01,train,extraction,Route T117 via K117 to R117. Give the origin. Return only the code.,T117
+classification-01-07,classification-01,train,classification,A score of at least 25 passes. Score: 29. Did it pass? Reply only yes or no.,yes
+structured-01-07,structured-01,train,structured,"Switch Z17 is off. Return only a JSON object with keys switch (string), enabled (boolean).","{""enabled"":false,""switch"":""Z17""}"
+arithmetic-01-08,arithmetic-01,train,arithmetic,Subtract 12 from 104 twice. What remains? Return only the integer.,80
+extraction-01-08,extraction-01,train,extraction,Route R118 via T118 to K118. Give the origin. Return only the code.,R118
+classification-01-08,classification-01,train,classification,A score of at least 25 passes. Score: 26. Did it pass? Reply only yes or no.,yes
+structured-01-08,structured-01,train,structured,"Switch Z18 is on. Return only a JSON object with keys switch (string), enabled (boolean).","{""enabled"":true,""switch"":""Z18""}"
+arithmetic-01-09,arithmetic-01,train,arithmetic,Subtract 13 from 38 twice. What remains? Return only the integer.,12
+extraction-01-09,extraction-01,train,extraction,Route K119 via R119 to T119. Give the origin. Return only the code.,K119
+classification-01-09,classification-01,train,classification,A score of at least 25 passes. Score: 23. Did it pass? Reply only yes or no.,no
+structured-01-09,structured-01,train,structured,"Switch Z19 is off. Return only a JSON object with keys switch (string), enabled (boolean).","{""enabled"":false,""switch"":""Z19""}"
+arithmetic-02-00,arithmetic-02,train,arithmetic,There are 4 racks of 70 jars each. How many jars? Return only the integer.,280
+extraction-02-00,extraction-02,train,extraction,"Code changed from K120 to R120, then to T120. Give the current code. Return only the code.",T120
+classification-02-00,classification-02,train,classification,Is 30 an even integer? Reply only yes or no.,yes
+structured-02-00,structured-02,train,structured,"Row 26, seat Z20. Return only a JSON object with keys row (integer), seat (string).","{""row"":26,""seat"":""Z20""}"
+arithmetic-02-01,arithmetic-02,train,arithmetic,There are 5 racks of 87 jars each. How many jars? Return only the integer.,435
+extraction-02-01,extraction-02,train,extraction,"Code changed from T121 to K121, then to R121. Give the current code. Return only the code.",R121
+classification-02-01,classification-02,train,classification,Is 37 an even integer? Reply only yes or no.,no
+structured-02-01,structured-02,train,structured,"Row 33, seat Z21. Return only a JSON object with keys row (integer), seat (string).","{""row"":33,""seat"":""Z21""}"
+arithmetic-02-02,arithmetic-02,train,arithmetic,There are 6 racks of 104 jars each. How many jars? Return only the integer.,624
+extraction-02-02,extraction-02,train,extraction,"Code changed from R122 to T122, then to K122. Give the current code. Return only the code.",K122
+classification-02-02,classification-02,train,classification,Is 34 an even integer? Reply only yes or no.,yes
+structured-02-02,structured-02,train,structured,"Row 40, seat Z22. Return only a JSON object with keys row (integer), seat (string).","{""row"":40,""seat"":""Z22""}"
+arithmetic-02-03,arithmetic-02,train,arithmetic,There are 7 racks of 38 jars each. How many jars? Return only the integer.,266
+extraction-02-03,extraction-02,train,extraction,"Code changed from K123 to R123, then to T123. Give the current code. Return only the code.",T123
+classification-02-03,classification-02,train,classification,Is 31 an even integer? Reply only yes or no.,no
+structured-02-03,structured-02,train,structured,"Row 0, seat Z23. Return only a JSON object with keys row (integer), seat (string).","{""row"":0,""seat"":""Z23""}"
+arithmetic-02-04,arithmetic-02,train,arithmetic,There are 8 racks of 55 jars each. How many jars? Return only the integer.,440
+extraction-02-04,extraction-02,train,extraction,"Code changed from T124 to K124, then to R124. Give the current code. Return only the code.",R124
+classification-02-04,classification-02,train,classification,Is 38 an even integer? Reply only yes or no.,yes
+structured-02-04,structured-02,train,structured,"Row 7, seat Z24. Return only a JSON object with keys row (integer), seat (string).","{""row"":7,""seat"":""Z24""}"
+arithmetic-02-05,arithmetic-02,train,arithmetic,There are 9 racks of 72 jars each. How many jars? Return only the integer.,648
+extraction-02-05,extraction-02,train,extraction,"Code changed from R125 to T125, then to K125. Give the current code. Return only the code.",K125
+classification-02-05,classification-02,train,classification,Is 35 an even integer? Reply only yes or no.,no
+structured-02-05,structured-02,train,structured,"Row 14, seat Z25. Return only a JSON object with keys row (integer), seat (string).","{""row"":14,""seat"":""Z25""}"
+arithmetic-02-06,arithmetic-02,train,arithmetic,There are 10 racks of 89 jars each. How many jars? Return only the integer.,890
+extraction-02-06,extraction-02,train,extraction,"Code changed from K126 to R126, then to T126. Give the current code. Return only the code.",T126
+classification-02-06,classification-02,train,classification,Is 32 an even integer? Reply only yes or no.,yes
+structured-02-06,structured-02,train,structured,"Row 21, seat Z26. Return only a JSON object with keys row (integer), seat (string).","{""row"":21,""seat"":""Z26""}"
+arithmetic-02-07,arithmetic-02,train,arithmetic,There are 11 racks of 106 jars each. How many jars? Return only the integer.,1166
+extraction-02-07,extraction-02,train,extraction,"Code changed from T127 to K127, then to R127. Give the current code. Return only the code.",R127
+classification-02-07,classification-02,train,classification,Is 39 an even integer? Reply only yes or no.,no
+structured-02-07,structured-02,train,structured,"Row 28, seat Z27. Return only a JSON object with keys row (integer), seat (string).","{""row"":28,""seat"":""Z27""}"
+arithmetic-02-08,arithmetic-02,train,arithmetic,There are 12 racks of 40 jars each. How many jars? Return only the integer.,480
+extraction-02-08,extraction-02,train,extraction,"Code changed from R128 to T128, then to K128. Give the current code. Return only the code.",K128
+classification-02-08,classification-02,train,classification,Is 36 an even integer? Reply only yes or no.,yes
+structured-02-08,structured-02,train,structured,"Row 35, seat Z28. Return only a JSON object with keys row (integer), seat (string).","{""row"":35,""seat"":""Z28""}"
+arithmetic-02-09,arithmetic-02,train,arithmetic,There are 13 racks of 57 jars each. How many jars? Return only the integer.,741
+extraction-02-09,extraction-02,train,extraction,"Code changed from K129 to R129, then to T129. Give the current code. Return only the code.",T129
+classification-02-09,classification-02,train,classification,Is 33 an even integer? Reply only yes or no.,no
+structured-02-09,structured-02,train,structured,"Row 42, seat Z29. Return only a JSON object with keys row (integer), seat (string).","{""row"":42,""seat"":""Z29""}"
+arithmetic-03-00,arithmetic-03,train,arithmetic,Divide 445 beads equally among 5 bags. How many in each? Return only the integer.,89
+extraction-03-00,extraction-03,train,extraction,Log: K130=queued; R130=sent; T130=held. Which ID was sent? Return only the code.,R130
+classification-03-00,classification-03,train,classification,A parcel weighs 40 g. Maximum allowed: 44 g. Is it allowed? Reply only yes or no.,yes
+structured-03-00,structured-03,train,structured,"Line Z30 has 39 units, power on. Return only a JSON object with keys line (string), units (integer), powered (boolean).","{""line"":""Z30"",""powered"":true,""units"":39}"
+arithmetic-03-01,arithmetic-03,train,arithmetic,Divide 636 beads equally among 6 bags. How many in each? Return only the integer.,106
+extraction-03-01,extraction-03,train,extraction,Log: T131=queued; K131=sent; R131=held. Which ID was sent? Return only the code.,K131
+classification-03-01,classification-03,train,classification,A parcel weighs 47 g. Maximum allowed: 44 g. Is it allowed? Reply only yes or no.,no
+structured-03-01,structured-03,train,structured,"Line Z31 has 46 units, power off. Return only a JSON object with keys line (string), units (integer), powered (boolean).","{""line"":""Z31"",""powered"":false,""units"":46}"
+arithmetic-03-02,arithmetic-03,train,arithmetic,Divide 280 beads equally among 7 bags. How many in each? Return only the integer.,40
+extraction-03-02,extraction-03,train,extraction,Log: R132=queued; T132=sent; K132=held. Which ID was sent? Return only the code.,T132
+classification-03-02,classification-03,train,classification,A parcel weighs 44 g. Maximum allowed: 44 g. Is it allowed? Reply only yes or no.,yes
+structured-03-02,structured-03,train,structured,"Line Z32 has 6 units, power on. Return only a JSON object with keys line (string), units (integer), powered (boolean).","{""line"":""Z32"",""powered"":true,""units"":6}"
+arithmetic-03-03,arithmetic-03,train,arithmetic,Divide 456 beads equally among 8 bags. How many in each? Return only the integer.,57
+extraction-03-03,extraction-03,train,extraction,Log: K133=queued; R133=sent; T133=held. Which ID was sent? Return only the code.,R133
+classification-03-03,classification-03,train,classification,A parcel weighs 41 g. Maximum allowed: 44 g. Is it allowed? Reply only yes or no.,yes
+structured-03-03,structured-03,train,structured,"Line Z33 has 13 units, power off. Return only a JSON object with keys line (string), units (integer), powered (boolean).","{""line"":""Z33"",""powered"":false,""units"":13}"
+arithmetic-03-04,arithmetic-03,train,arithmetic,Divide 148 beads equally among 2 bags. How many in each? Return only the integer.,74
+extraction-03-04,extraction-03,train,extraction,Log: T134=queued; K134=sent; R134=held. Which ID was sent? Return only the code.,K134
+classification-03-04,classification-03,train,classification,A parcel weighs 48 g. Maximum allowed: 44 g. Is it allowed? Reply only yes or no.,no
+structured-03-04,structured-03,train,structured,"Line Z34 has 20 units, power on. Return only a JSON object with keys line (string), units (integer), powered (boolean).","{""line"":""Z34"",""powered"":true,""units"":20}"
+arithmetic-03-05,arithmetic-03,train,arithmetic,Divide 273 beads equally among 3 bags. How many in each? Return only the integer.,91
+extraction-03-05,extraction-03,train,extraction,Log: R135=queued; T135=sent; K135=held. Which ID was sent? Return only the code.,T135
+classification-03-05,classification-03,train,classification,A parcel weighs 45 g. Maximum allowed: 44 g. Is it allowed? Reply only yes or no.,no
+structured-03-05,structured-03,train,structured,"Line Z35 has 27 units, power off. Return only a JSON object with keys line (string), units (integer), powered (boolean).","{""line"":""Z35"",""powered"":false,""units"":27}"
+arithmetic-03-06,arithmetic-03,train,arithmetic,Divide 432 beads equally among 4 bags. How many in each? Return only the integer.,108
+extraction-03-06,extraction-03,train,extraction,Log: K136=queued; R136=sent; T136=held. Which ID was sent? Return only the code.,R136
+classification-03-06,classification-03,train,classification,A parcel weighs 42 g. Maximum allowed: 44 g. Is it allowed? Reply only yes or no.,yes
+structured-03-06,structured-03,train,structured,"Line Z36 has 34 units, power on. Return only a JSON object with keys line (string), units (integer), powered (boolean).","{""line"":""Z36"",""powered"":true,""units"":34}"
+arithmetic-03-07,arithmetic-03,train,arithmetic,Divide 210 beads equally among 5 bags. How many in each? Return only the integer.,42
+extraction-03-07,extraction-03,train,extraction,Log: T137=queued; K137=sent; R137=held. Which ID was sent? Return only the code.,K137
+classification-03-07,classification-03,train,classification,A parcel weighs 49 g. Maximum allowed: 44 g. Is it allowed? Reply only yes or no.,no
+structured-03-07,structured-03,train,structured,"Line Z37 has 41 units, power off. Return only a JSON object with keys line (string), units (integer), powered (boolean).","{""line"":""Z37"",""powered"":false,""units"":41}"
+arithmetic-03-08,arithmetic-03,train,arithmetic,Divide 354 beads equally among 6 bags. How many in each? Return only the integer.,59
+extraction-03-08,extraction-03,train,extraction,Log: R138=queued; T138=sent; K138=held. Which ID was sent? Return only the code.,T138
+classification-03-08,classification-03,train,classification,A parcel weighs 46 g. Maximum allowed: 44 g. Is it allowed? Reply only yes or no.,no
+structured-03-08,structured-03,train,structured,"Line Z38 has 1 units, power on. Return only a JSON object with keys line (string), units (integer), powered (boolean).","{""line"":""Z38"",""powered"":true,""units"":1}"
+arithmetic-03-09,arithmetic-03,train,arithmetic,Divide 532 beads equally among 7 bags. How many in each? Return only the integer.,76
+extraction-03-09,extraction-03,train,extraction,Log: K139=queued; R139=sent; T139=held. Which ID was sent? Return only the code.,R139
+classification-03-09,classification-03,train,classification,A parcel weighs 43 g. Maximum allowed: 44 g. Is it allowed? Reply only yes or no.,yes
+structured-03-09,structured-03,train,structured,"Line Z39 has 8 units, power off. Return only a JSON object with keys line (string), units (integer), powered (boolean).","{""line"":""Z39"",""powered"":false,""units"":8}"
+arithmetic-04-00,arithmetic-04,train,arithmetic,A meter reads 4. It drops by 108. What is the signed reading? Return only the integer.,-104
+extraction-04-00,extraction-04,train,extraction,Primary [K140] Backup [R140] Spare [T140]. Give the spare. Return only the code.,T140
+classification-04-00,classification-04,train,classification,"The gate opens at minute 55. At minute 50, has it opened? Reply only yes or no.",no
+structured-04-00,structured-04,train,structured,"5 photos in album Z40. Return only a JSON object with keys photos (integer), album (string).","{""album"":""Z40"",""photos"":5}"
+arithmetic-04-01,arithmetic-04,train,arithmetic,A meter reads 5. It drops by 42. What is the signed reading? Return only the integer.,-37
+extraction-04-01,extraction-04,train,extraction,Primary [T141] Backup [K141] Spare [R141]. Give the spare. Return only the code.,R141
+classification-04-01,classification-04,train,classification,"The gate opens at minute 55. At minute 57, has it opened? Reply only yes or no.",yes
+structured-04-01,structured-04,train,structured,"12 photos in album Z41. Return only a JSON object with keys photos (integer), album (string).","{""album"":""Z41"",""photos"":12}"
+arithmetic-04-02,arithmetic-04,train,arithmetic,A meter reads 6. It drops by 59. What is the signed reading? Return only the integer.,-53
+extraction-04-02,extraction-04,train,extraction,Primary [R142] Backup [T142] Spare [K142]. Give the spare. Return only the code.,K142
+classification-04-02,classification-04,train,classification,"The gate opens at minute 55. At minute 54, has it opened? Reply only yes or no.",no
+structured-04-02,structured-04,train,structured,"19 photos in album Z42. Return only a JSON object with keys photos (integer), album (string).","{""album"":""Z42"",""photos"":19}"
+arithmetic-04-03,arithmetic-04,train,arithmetic,A meter reads 7. It drops by 76. What is the signed reading? Return only the integer.,-69
+extraction-04-03,extraction-04,train,extraction,Primary [K143] Backup [R143] Spare [T143]. Give the spare. Return only the code.,T143
+classification-04-03,classification-04,train,classification,"The gate opens at minute 55. At minute 51, has it opened? Reply only yes or no.",no
+structured-04-03,structured-04,train,structured,"26 photos in album Z43. Return only a JSON object with keys photos (integer), album (string).","{""album"":""Z43"",""photos"":26}"
+arithmetic-04-04,arithmetic-04,train,arithmetic,A meter reads 8. It drops by 93. What is the signed reading? Return only the integer.,-85
+extraction-04-04,extraction-04,train,extraction,Primary [T144] Backup [K144] Spare [R144]. Give the spare. Return only the code.,R144
+classification-04-04,classification-04,train,classification,"The gate opens at minute 55. At minute 58, has it opened? Reply only yes or no.",yes
+structured-04-04,structured-04,train,structured,"33 photos in album Z44. Return only a JSON object with keys photos (integer), album (string).","{""album"":""Z44"",""photos"":33}"
+arithmetic-04-05,arithmetic-04,train,arithmetic,A meter reads 9. It drops by 110. What is the signed reading? Return only the integer.,-101
+extraction-04-05,extraction-04,train,extraction,Primary [R145] Backup [T145] Spare [K145]. Give the spare. Return only the code.,K145
+classification-04-05,classification-04,train,classification,"The gate opens at minute 55. At minute 55, has it opened? Reply only yes or no.",yes
+structured-04-05,structured-04,train,structured,"40 photos in album Z45. Return only a JSON object with keys photos (integer), album (string).","{""album"":""Z45"",""photos"":40}"
+arithmetic-04-06,arithmetic-04,train,arithmetic,A meter reads 10. It drops by 44. What is the signed reading? Return only the integer.,-34
+extraction-04-06,extraction-04,train,extraction,Primary [K146] Backup [R146] Spare [T146]. Give the spare. Return only the code.,T146
+classification-04-06,classification-04,train,classification,"The gate opens at minute 55. At minute 52, has it opened? Reply only yes or no.",no
+structured-04-06,structured-04,train,structured,"0 photos in album Z46. Return only a JSON object with keys photos (integer), album (string).","{""album"":""Z46"",""photos"":0}"
+arithmetic-04-07,arithmetic-04,train,arithmetic,A meter reads 11. It drops by 61. What is the signed reading? Return only the integer.,-50
+extraction-04-07,extraction-04,train,extraction,Primary [T147] Backup [K147] Spare [R147]. Give the spare. Return only the code.,R147
+classification-04-07,classification-04,train,classification,"The gate opens at minute 55. At minute 59, has it opened? Reply only yes or no.",yes
+structured-04-07,structured-04,train,structured,"7 photos in album Z47. Return only a JSON object with keys photos (integer), album (string).","{""album"":""Z47"",""photos"":7}"
+arithmetic-04-08,arithmetic-04,train,arithmetic,A meter reads 12. It drops by 78. What is the signed reading? Return only the integer.,-66
+extraction-04-08,extraction-04,train,extraction,Primary [R148] Backup [T148] Spare [K148]. Give the spare. Return only the code.,K148
+classification-04-08,classification-04,train,classification,"The gate opens at minute 55. At minute 56, has it opened? Reply only yes or no.",yes
+structured-04-08,structured-04,train,structured,"14 photos in album Z48. Return only a JSON object with keys photos (integer), album (string).","{""album"":""Z48"",""photos"":14}"
+arithmetic-04-09,arithmetic-04,train,arithmetic,A meter reads 13. It drops by 95. What is the signed reading? Return only the integer.,-82
+extraction-04-09,extraction-04,train,extraction,Primary [K149] Backup [R149] Spare [T149]. Give the spare. Return only the code.,T149
+classification-04-09,classification-04,train,classification,"The gate opens at minute 55. At minute 53, has it opened? Reply only yes or no.",no
+structured-04-09,structured-04,train,structured,"21 photos in album Z49. Return only a JSON object with keys photos (integer), album (string).","{""album"":""Z49"",""photos"":21}"
+arithmetic-05-00,arithmetic-05,train,arithmetic,What is the perimeter of a rectangle with sides 44 and 4? Return only the integer.,96
+extraction-05-00,extraction-05,train,extraction,From: K150 / To: R150 / Copy: T150. Give the sender. Return only the code.,K150
+classification-05-00,classification-05,train,classification,"Is 60 between 63 and 67, inclusive? Reply only yes or no.",no
+structured-05-00,structured-05,train,structured,"Node Z50: logging on, retries 18. Return only a JSON object with keys node (string), logging (boolean), retries (integer).","{""logging"":true,""node"":""Z50"",""retries"":18}"
+arithmetic-05-01,arithmetic-05,train,arithmetic,What is the perimeter of a rectangle with sides 61 and 5? Return only the integer.,132
+extraction-05-01,extraction-05,train,extraction,From: T151 / To: K151 / Copy: R151. Give the sender. Return only the code.,T151
+classification-05-01,classification-05,train,classification,"Is 67 between 63 and 67, inclusive? Reply only yes or no.",yes
+structured-05-01,structured-05,train,structured,"Node Z51: logging off, retries 25. Return only a JSON object with keys node (string), logging (boolean), retries (integer).","{""logging"":false,""node"":""Z51"",""retries"":25}"
+arithmetic-05-02,arithmetic-05,train,arithmetic,What is the perimeter of a rectangle with sides 78 and 6? Return only the integer.,168
+extraction-05-02,extraction-05,train,extraction,From: R152 / To: T152 / Copy: K152. Give the sender. Return only the code.,R152
+classification-05-02,classification-05,train,classification,"Is 64 between 63 and 67, inclusive? Reply only yes or no.",yes
+structured-05-02,structured-05,train,structured,"Node Z52: logging on, retries 32. Return only a JSON object with keys node (string), logging (boolean), retries (integer).","{""logging"":true,""node"":""Z52"",""retries"":32}"
+arithmetic-05-03,arithmetic-05,train,arithmetic,What is the perimeter of a rectangle with sides 95 and 7? Return only the integer.,204
+extraction-05-03,extraction-05,train,extraction,From: K153 / To: R153 / Copy: T153. Give the sender. Return only the code.,K153
+classification-05-03,classification-05,train,classification,"Is 61 between 63 and 67, inclusive? Reply only yes or no.",no
+structured-05-03,structured-05,train,structured,"Node Z53: logging off, retries 39. Return only a JSON object with keys node (string), logging (boolean), retries (integer).","{""logging"":false,""node"":""Z53"",""retries"":39}"
+arithmetic-05-04,arithmetic-05,train,arithmetic,What is the perimeter of a rectangle with sides 112 and 8? Return only the integer.,240
+extraction-05-04,extraction-05,train,extraction,From: T154 / To: K154 / Copy: R154. Give the sender. Return only the code.,T154
+classification-05-04,classification-05,train,classification,"Is 68 between 63 and 67, inclusive? Reply only yes or no.",no
+structured-05-04,structured-05,train,structured,"Node Z54: logging on, retries 46. Return only a JSON object with keys node (string), logging (boolean), retries (integer).","{""logging"":true,""node"":""Z54"",""retries"":46}"
+arithmetic-05-05,arithmetic-05,train,arithmetic,What is the perimeter of a rectangle with sides 46 and 9? Return only the integer.,110
+extraction-05-05,extraction-05,train,extraction,From: R155 / To: T155 / Copy: K155. Give the sender. Return only the code.,R155
+classification-05-05,classification-05,train,classification,"Is 65 between 63 and 67, inclusive? Reply only yes or no.",yes
+structured-05-05,structured-05,train,structured,"Node Z55: logging off, retries 6. Return only a JSON object with keys node (string), logging (boolean), retries (integer).","{""logging"":false,""node"":""Z55"",""retries"":6}"
+arithmetic-05-06,arithmetic-05,train,arithmetic,What is the perimeter of a rectangle with sides 63 and 10? Return only the integer.,146
+extraction-05-06,extraction-05,train,extraction,From: K156 / To: R156 / Copy: T156. Give the sender. Return only the code.,K156
+classification-05-06,classification-05,train,classification,"Is 62 between 63 and 67, inclusive? Reply only yes or no.",no
+structured-05-06,structured-05,train,structured,"Node Z56: logging on, retries 13. Return only a JSON object with keys node (string), logging (boolean), retries (integer).","{""logging"":true,""node"":""Z56"",""retries"":13}"
+arithmetic-05-07,arithmetic-05,train,arithmetic,What is the perimeter of a rectangle with sides 80 and 11? Return only the integer.,182
+extraction-05-07,extraction-05,train,extraction,From: T157 / To: K157 / Copy: R157. Give the sender. Return only the code.,T157
+classification-05-07,classification-05,train,classification,"Is 69 between 63 and 67, inclusive? Reply only yes or no.",no
+structured-05-07,structured-05,train,structured,"Node Z57: logging off, retries 20. Return only a JSON object with keys node (string), logging (boolean), retries (integer).","{""logging"":false,""node"":""Z57"",""retries"":20}"
+arithmetic-05-08,arithmetic-05,train,arithmetic,What is the perimeter of a rectangle with sides 97 and 12? Return only the integer.,218
+extraction-05-08,extraction-05,train,extraction,From: R158 / To: T158 / Copy: K158. Give the sender. Return only the code.,R158
+classification-05-08,classification-05,train,classification,"Is 66 between 63 and 67, inclusive? Reply only yes or no.",yes
+structured-05-08,structured-05,train,structured,"Node Z58: logging on, retries 27. Return only a JSON object with keys node (string), logging (boolean), retries (integer).","{""logging"":true,""node"":""Z58"",""retries"":27}"
+arithmetic-05-09,arithmetic-05,train,arithmetic,What is the perimeter of a rectangle with sides 114 and 13? Return only the integer.,254
+extraction-05-09,extraction-05,train,extraction,From: K159 / To: R159 / Copy: T159. Give the sender. Return only the code.,K159
+classification-05-09,classification-05,train,classification,"Is 63 between 63 and 67, inclusive? Reply only yes or no.",yes
+structured-05-09,structured-05,train,structured,"Node Z59: logging off, retries 34. Return only a JSON object with keys node (string), logging (boolean), retries (integer).","{""logging"":false,""node"":""Z59"",""retries"":34}"
+arithmetic-06-00,arithmetic-06,validation,arithmetic,A shop sells 8 boxes of 4 pens and 63 loose pens. How many pens? Return only the integer.,95
+extraction-06-00,extraction-06,validation,extraction,"List: K160, R160, T160. Give the second entry from the right. Return only the code.",R160
+classification-06-00,classification-06,validation,classification,Is the last digit of 70 odd? Reply only yes or no.,no
+structured-06-00,structured-06,validation,structured,"Parcel Z60 weighs 31 grams. Return only a JSON object with keys id (string), grams (integer).","{""grams"":31,""id"":""Z60""}"
+arithmetic-06-01,arithmetic-06,validation,arithmetic,A shop sells 2 boxes of 5 pens and 80 loose pens. How many pens? Return only the integer.,90
+extraction-06-01,extraction-06,validation,extraction,"List: T161, K161, R161. Give the second entry from the right. Return only the code.",K161
+classification-06-01,classification-06,validation,classification,Is the last digit of 77 odd? Reply only yes or no.,yes
+structured-06-01,structured-06,validation,structured,"Parcel Z61 weighs 38 grams. Return only a JSON object with keys id (string), grams (integer).","{""grams"":38,""id"":""Z61""}"
+arithmetic-06-02,arithmetic-06,validation,arithmetic,A shop sells 3 boxes of 6 pens and 97 loose pens. How many pens? Return only the integer.,115
+extraction-06-02,extraction-06,validation,extraction,"List: R162, T162, K162. Give the second entry from the right. Return only the code.",T162
+classification-06-02,classification-06,validation,classification,Is the last digit of 74 odd? Reply only yes or no.,no
+structured-06-02,structured-06,validation,structured,"Parcel Z62 weighs 45 grams. Return only a JSON object with keys id (string), grams (integer).","{""grams"":45,""id"":""Z62""}"
+arithmetic-06-03,arithmetic-06,validation,arithmetic,A shop sells 4 boxes of 7 pens and 114 loose pens. How many pens? Return only the integer.,142
+extraction-06-03,extraction-06,validation,extraction,"List: K163, R163, T163. Give the second entry from the right. Return only the code.",R163
+classification-06-03,classification-06,validation,classification,Is the last digit of 71 odd? Reply only yes or no.,yes
+structured-06-03,structured-06,validation,structured,"Parcel Z63 weighs 5 grams. Return only a JSON object with keys id (string), grams (integer).","{""grams"":5,""id"":""Z63""}"
+arithmetic-06-04,arithmetic-06,validation,arithmetic,A shop sells 5 boxes of 8 pens and 48 loose pens. How many pens? Return only the integer.,88
+extraction-06-04,extraction-06,validation,extraction,"List: T164, K164, R164. Give the second entry from the right. Return only the code.",K164
+classification-06-04,classification-06,validation,classification,Is the last digit of 78 odd? Reply only yes or no.,no
+structured-06-04,structured-06,validation,structured,"Parcel Z64 weighs 12 grams. Return only a JSON object with keys id (string), grams (integer).","{""grams"":12,""id"":""Z64""}"
+arithmetic-06-05,arithmetic-06,validation,arithmetic,A shop sells 6 boxes of 9 pens and 65 loose pens. How many pens? Return only the integer.,119
+extraction-06-05,extraction-06,validation,extraction,"List: R165, T165, K165. Give the second entry from the right. Return only the code.",T165
+classification-06-05,classification-06,validation,classification,Is the last digit of 75 odd? Reply only yes or no.,yes
+structured-06-05,structured-06,validation,structured,"Parcel Z65 weighs 19 grams. Return only a JSON object with keys id (string), grams (integer).","{""grams"":19,""id"":""Z65""}"
+arithmetic-06-06,arithmetic-06,validation,arithmetic,A shop sells 7 boxes of 10 pens and 82 loose pens. How many pens? Return only the integer.,152
+extraction-06-06,extraction-06,validation,extraction,"List: K166, R166, T166. Give the second entry from the right. Return only the code.",R166
+classification-06-06,classification-06,validation,classification,Is the last digit of 72 odd? Reply only yes or no.,no
+structured-06-06,structured-06,validation,structured,"Parcel Z66 weighs 26 grams. Return only a JSON object with keys id (string), grams (integer).","{""grams"":26,""id"":""Z66""}"
+arithmetic-06-07,arithmetic-06,validation,arithmetic,A shop sells 8 boxes of 11 pens and 99 loose pens. How many pens? Return only the integer.,187
+extraction-06-07,extraction-06,validation,extraction,"List: T167, K167, R167. Give the second entry from the right. Return only the code.",K167
+classification-06-07,classification-06,validation,classification,Is the last digit of 79 odd? Reply only yes or no.,yes
+structured-06-07,structured-06,validation,structured,"Parcel Z67 weighs 33 grams. Return only a JSON object with keys id (string), grams (integer).","{""grams"":33,""id"":""Z67""}"
+arithmetic-06-08,arithmetic-06,validation,arithmetic,A shop sells 2 boxes of 12 pens and 33 loose pens. How many pens? Return only the integer.,57
+extraction-06-08,extraction-06,validation,extraction,"List: R168, T168, K168. Give the second entry from the right. Return only the code.",T168
+classification-06-08,classification-06,validation,classification,Is the last digit of 76 odd? Reply only yes or no.,no
+structured-06-08,structured-06,validation,structured,"Parcel Z68 weighs 40 grams. Return only a JSON object with keys id (string), grams (integer).","{""grams"":40,""id"":""Z68""}"
+arithmetic-06-09,arithmetic-06,validation,arithmetic,A shop sells 3 boxes of 13 pens and 50 loose pens. How many pens? Return only the integer.,89
+extraction-06-09,extraction-06,validation,extraction,"List: K169, R169, T169. Give the second entry from the right. Return only the code.",R169
+classification-06-09,classification-06,validation,classification,Is the last digit of 73 odd? Reply only yes or no.,yes
+structured-06-09,structured-06,validation,structured,"Parcel Z69 weighs 0 grams. Return only a JSON object with keys id (string), grams (integer).","{""grams"":0,""id"":""Z69""}"
+arithmetic-07-00,arithmetic-07,validation,arithmetic,How many pieces remain after making full sets of 4 from 82 pieces? Return only the integer.,2
+extraction-07-00,extraction-07,validation,extraction,"Manifest: K170 (3 kg), R170 (8 kg), T170 (1 kg). Give the lightest ID. Return only the code.",T170
+classification-07-00,classification-07,validation,classification,"An alarm sounds outside [83, 87]. Reading 80. Does it sound? Reply only yes or no.",yes
+structured-07-00,structured-07,validation,structured,"Device Z70: sound on. Return only a JSON object with keys device (string), muted (boolean).","{""device"":""Z70"",""muted"":false}"
+arithmetic-07-01,arithmetic-07,validation,arithmetic,How many pieces remain after making full sets of 5 from 99 pieces? Return only the integer.,4
+extraction-07-01,extraction-07,validation,extraction,"Manifest: T171 (3 kg), K171 (8 kg), R171 (1 kg). Give the lightest ID. Return only the code.",R171
+classification-07-01,classification-07,validation,classification,"An alarm sounds outside [83, 87]. Reading 87. Does it sound? Reply only yes or no.",no
+structured-07-01,structured-07,validation,structured,"Device Z71: sound off. Return only a JSON object with keys device (string), muted (boolean).","{""device"":""Z71"",""muted"":true}"
+arithmetic-07-02,arithmetic-07,validation,arithmetic,How many pieces remain after making full sets of 6 from 33 pieces? Return only the integer.,3
+extraction-07-02,extraction-07,validation,extraction,"Manifest: R172 (3 kg), T172 (8 kg), K172 (1 kg). Give the lightest ID. Return only the code.",K172
+classification-07-02,classification-07,validation,classification,"An alarm sounds outside [83, 87]. Reading 84. Does it sound? Reply only yes or no.",no
+structured-07-02,structured-07,validation,structured,"Device Z72: sound on. Return only a JSON object with keys device (string), muted (boolean).","{""device"":""Z72"",""muted"":false}"
+arithmetic-07-03,arithmetic-07,validation,arithmetic,How many pieces remain after making full sets of 7 from 50 pieces? Return only the integer.,1
+extraction-07-03,extraction-07,validation,extraction,"Manifest: K173 (3 kg), R173 (8 kg), T173 (1 kg). Give the lightest ID. Return only the code.",T173
+classification-07-03,classification-07,validation,classification,"An alarm sounds outside [83, 87]. Reading 81. Does it sound? Reply only yes or no.",yes
+structured-07-03,structured-07,validation,structured,"Device Z73: sound off. Return only a JSON object with keys device (string), muted (boolean).","{""device"":""Z73"",""muted"":true}"
+arithmetic-07-04,arithmetic-07,validation,arithmetic,How many pieces remain after making full sets of 8 from 67 pieces? Return only the integer.,3
+extraction-07-04,extraction-07,validation,extraction,"Manifest: T174 (3 kg), K174 (8 kg), R174 (1 kg). Give the lightest ID. Return only the code.",R174
+classification-07-04,classification-07,validation,classification,"An alarm sounds outside [83, 87]. Reading 88. Does it sound? Reply only yes or no.",yes
+structured-07-04,structured-07,validation,structured,"Device Z74: sound on. Return only a JSON object with keys device (string), muted (boolean).","{""device"":""Z74"",""muted"":false}"
+arithmetic-07-05,arithmetic-07,validation,arithmetic,How many pieces remain after making full sets of 9 from 84 pieces? Return only the integer.,3
+extraction-07-05,extraction-07,validation,extraction,"Manifest: R175 (3 kg), T175 (8 kg), K175 (1 kg). Give the lightest ID. Return only the code.",K175
+classification-07-05,classification-07,validation,classification,"An alarm sounds outside [83, 87]. Reading 85. Does it sound? Reply only yes or no.",no
+structured-07-05,structured-07,validation,structured,"Device Z75: sound off. Return only a JSON object with keys device (string), muted (boolean).","{""device"":""Z75"",""muted"":true}"
+arithmetic-07-06,arithmetic-07,validation,arithmetic,How many pieces remain after making full sets of 10 from 101 pieces? Return only the integer.,1
+extraction-07-06,extraction-07,validation,extraction,"Manifest: K176 (3 kg), R176 (8 kg), T176 (1 kg). Give the lightest ID. Return only the code.",T176
+classification-07-06,classification-07,validation,classification,"An alarm sounds outside [83, 87]. Reading 82. Does it sound? Reply only yes or no.",yes
+structured-07-06,structured-07,validation,structured,"Device Z76: sound on. Return only a JSON object with keys device (string), muted (boolean).","{""device"":""Z76"",""muted"":false}"
+arithmetic-07-07,arithmetic-07,validation,arithmetic,How many pieces remain after making full sets of 11 from 35 pieces? Return only the integer.,2
+extraction-07-07,extraction-07,validation,extraction,"Manifest: T177 (3 kg), K177 (8 kg), R177 (1 kg). Give the lightest ID. Return only the code.",R177
+classification-07-07,classification-07,validation,classification,"An alarm sounds outside [83, 87]. Reading 89. Does it sound? Reply only yes or no.",yes
+structured-07-07,structured-07,validation,structured,"Device Z77: sound off. Return only a JSON object with keys device (string), muted (boolean).","{""device"":""Z77"",""muted"":true}"
+arithmetic-07-08,arithmetic-07,validation,arithmetic,How many pieces remain after making full sets of 12 from 52 pieces? Return only the integer.,4
+extraction-07-08,extraction-07,validation,extraction,"Manifest: R178 (3 kg), T178 (8 kg), K178 (1 kg). Give the lightest ID. Return only the code.",K178
+classification-07-08,classification-07,validation,classification,"An alarm sounds outside [83, 87]. Reading 86. Does it sound? Reply only yes or no.",no
+structured-07-08,structured-07,validation,structured,"Device Z78: sound on. Return only a JSON object with keys device (string), muted (boolean).","{""device"":""Z78"",""muted"":false}"
+arithmetic-07-09,arithmetic-07,validation,arithmetic,How many pieces remain after making full sets of 13 from 69 pieces? Return only the integer.,4
+extraction-07-09,extraction-07,validation,extraction,"Manifest: K179 (3 kg), R179 (8 kg), T179 (1 kg). Give the lightest ID. Return only the code.",T179
+classification-07-09,classification-07,validation,classification,"An alarm sounds outside [83, 87]. Reading 83. Does it sound? Reply only yes or no.",no
+structured-07-09,structured-07,validation,structured,"Device Z79: sound off. Return only a JSON object with keys device (string), muted (boolean).","{""device"":""Z79"",""muted"":true}"
+arithmetic-08-00,arithmetic-08,test,arithmetic,A trail is 191 km. Walk 3 km on each of 4 days. How many km remain? Return only the integer.,179
+extraction-08-00,extraction-08,test,extraction,Archive: K180. Live: R180. Draft: T180. Give the archived ID. Return only the code.,K180
+classification-08-00,classification-08,test,classification,Capacity 100 seats. Already booked: 90. Can 6 more people fit? Reply only yes or no.,yes
+structured-08-00,structured-08,test,structured,"Desk Z80 has 10 tickets. Ignore zone 7. Return only a JSON object with keys desk (string), tickets (integer).","{""desk"":""Z80"",""tickets"":10}"
+arithmetic-08-01,arithmetic-08,test,arithmetic,A trail is 125 km. Walk 4 km on each of 5 days. How many km remain? Return only the integer.,105
+extraction-08-01,extraction-08,test,extraction,Archive: T181. Live: K181. Draft: R181. Give the archived ID. Return only the code.,T181
+classification-08-01,classification-08,test,classification,Capacity 100 seats. Already booked: 97. Can 6 more people fit? Reply only yes or no.,no
+structured-08-01,structured-08,test,structured,"Desk Z81 has 17 tickets. Ignore zone 7. Return only a JSON object with keys desk (string), tickets (integer).","{""desk"":""Z81"",""tickets"":17}"
+arithmetic-08-02,arithmetic-08,test,arithmetic,A trail is 142 km. Walk 5 km on each of 6 days. How many km remain? Return only the integer.,112
+extraction-08-02,extraction-08,test,extraction,Archive: R182. Live: T182. Draft: K182. Give the archived ID. Return only the code.,R182
+classification-08-02,classification-08,test,classification,Capacity 100 seats. Already booked: 94. Can 6 more people fit? Reply only yes or no.,yes
+structured-08-02,structured-08,test,structured,"Desk Z82 has 24 tickets. Ignore zone 7. Return only a JSON object with keys desk (string), tickets (integer).","{""desk"":""Z82"",""tickets"":24}"
+arithmetic-08-03,arithmetic-08,test,arithmetic,A trail is 159 km. Walk 6 km on each of 7 days. How many km remain? Return only the integer.,117
+extraction-08-03,extraction-08,test,extraction,Archive: K183. Live: R183. Draft: T183. Give the archived ID. Return only the code.,K183
+classification-08-03,classification-08,test,classification,Capacity 100 seats. Already booked: 91. Can 6 more people fit? Reply only yes or no.,yes
+structured-08-03,structured-08,test,structured,"Desk Z83 has 31 tickets. Ignore zone 7. Return only a JSON object with keys desk (string), tickets (integer).","{""desk"":""Z83"",""tickets"":31}"
+arithmetic-08-04,arithmetic-08,test,arithmetic,A trail is 176 km. Walk 7 km on each of 8 days. How many km remain? Return only the integer.,120
+extraction-08-04,extraction-08,test,extraction,Archive: T184. Live: K184. Draft: R184. Give the archived ID. Return only the code.,T184
+classification-08-04,classification-08,test,classification,Capacity 100 seats. Already booked: 98. Can 6 more people fit? Reply only yes or no.,no
+structured-08-04,structured-08,test,structured,"Desk Z84 has 38 tickets. Ignore zone 7. Return only a JSON object with keys desk (string), tickets (integer).","{""desk"":""Z84"",""tickets"":38}"
+arithmetic-08-05,arithmetic-08,test,arithmetic,A trail is 193 km. Walk 8 km on each of 9 days. How many km remain? Return only the integer.,121
+extraction-08-05,extraction-08,test,extraction,Archive: R185. Live: T185. Draft: K185. Give the archived ID. Return only the code.,R185
+classification-08-05,classification-08,test,classification,Capacity 100 seats. Already booked: 95. Can 6 more people fit? Reply only yes or no.,no
+structured-08-05,structured-08,test,structured,"Desk Z85 has 45 tickets. Ignore zone 7. Return only a JSON object with keys desk (string), tickets (integer).","{""desk"":""Z85"",""tickets"":45}"
+arithmetic-08-06,arithmetic-08,test,arithmetic,A trail is 127 km. Walk 2 km on each of 10 days. How many km remain? Return only the integer.,107
+extraction-08-06,extraction-08,test,extraction,Archive: K186. Live: R186. Draft: T186. Give the archived ID. Return only the code.,K186
+classification-08-06,classification-08,test,classification,Capacity 100 seats. Already booked: 92. Can 6 more people fit? Reply only yes or no.,yes
+structured-08-06,structured-08,test,structured,"Desk Z86 has 5 tickets. Ignore zone 7. Return only a JSON object with keys desk (string), tickets (integer).","{""desk"":""Z86"",""tickets"":5}"
+arithmetic-08-07,arithmetic-08,test,arithmetic,A trail is 144 km. Walk 3 km on each of 11 days. How many km remain? Return only the integer.,111
+extraction-08-07,extraction-08,test,extraction,Archive: T187. Live: K187. Draft: R187. Give the archived ID. Return only the code.,T187
+classification-08-07,classification-08,test,classification,Capacity 100 seats. Already booked: 99. Can 6 more people fit? Reply only yes or no.,no
+structured-08-07,structured-08,test,structured,"Desk Z87 has 12 tickets. Ignore zone 7. Return only a JSON object with keys desk (string), tickets (integer).","{""desk"":""Z87"",""tickets"":12}"
+arithmetic-08-08,arithmetic-08,test,arithmetic,A trail is 161 km. Walk 4 km on each of 12 days. How many km remain? Return only the integer.,113
+extraction-08-08,extraction-08,test,extraction,Archive: R188. Live: T188. Draft: K188. Give the archived ID. Return only the code.,R188
+classification-08-08,classification-08,test,classification,Capacity 100 seats. Already booked: 96. Can 6 more people fit? Reply only yes or no.,no
+structured-08-08,structured-08,test,structured,"Desk Z88 has 19 tickets. Ignore zone 7. Return only a JSON object with keys desk (string), tickets (integer).","{""desk"":""Z88"",""tickets"":19}"
+arithmetic-08-09,arithmetic-08,test,arithmetic,A trail is 178 km. Walk 5 km on each of 13 days. How many km remain? Return only the integer.,113
+extraction-08-09,extraction-08,test,extraction,Archive: K189. Live: R189. Draft: T189. Give the archived ID. Return only the code.,K189
+classification-08-09,classification-08,test,classification,Capacity 100 seats. Already booked: 93. Can 6 more people fit? Reply only yes or no.,yes
+structured-08-09,structured-08,test,structured,"Desk Z89 has 26 tickets. Ignore zone 7. Return only a JSON object with keys desk (string), tickets (integer).","{""desk"":""Z89"",""tickets"":26}"
+arithmetic-09-00,arithmetic-09,test,arithmetic,"What is the arithmetic mean of 33, 41 and 37? Return only the integer.",37
+extraction-09-00,extraction-09,test,extraction,Scan order: K190 > R190 > T190 > R190. Which ID occurs twice? Return only the code.,R190
+classification-09-00,classification-09,test,classification,Target 105. Actual 100. Is the absolute error at most 2? Reply only yes or no.,no
+structured-09-00,structured-09,test,structured,"Sensor Z90 reads 23. Alert if the reading exceeds 20. Return only a JSON object with keys sensor (string), reading (integer), alert (boolean).","{""alert"":true,""reading"":23,""sensor"":""Z90""}"
+arithmetic-09-01,arithmetic-09,test,arithmetic,"What is the arithmetic mean of 49, 59 and 54? Return only the integer.",54
+extraction-09-01,extraction-09,test,extraction,Scan order: T191 > K191 > R191 > K191. Which ID occurs twice? Return only the code.,K191
+classification-09-01,classification-09,test,classification,Target 105. Actual 107. Is the absolute error at most 2? Reply only yes or no.,yes
+structured-09-01,structured-09,test,structured,"Sensor Z91 reads 30. Alert if the reading exceeds 20. Return only a JSON object with keys sensor (string), reading (integer), alert (boolean).","{""alert"":true,""reading"":30,""sensor"":""Z91""}"
+arithmetic-09-02,arithmetic-09,test,arithmetic,"What is the arithmetic mean of 65, 77 and 71? Return only the integer.",71
+extraction-09-02,extraction-09,test,extraction,Scan order: R192 > T192 > K192 > T192. Which ID occurs twice? Return only the code.,T192
+classification-09-02,classification-09,test,classification,Target 105. Actual 104. Is the absolute error at most 2? Reply only yes or no.,yes
+structured-09-02,structured-09,test,structured,"Sensor Z92 reads 37. Alert if the reading exceeds 20. Return only a JSON object with keys sensor (string), reading (integer), alert (boolean).","{""alert"":true,""reading"":37,""sensor"":""Z92""}"
+arithmetic-09-03,arithmetic-09,test,arithmetic,"What is the arithmetic mean of 81, 95 and 88? Return only the integer.",88
+extraction-09-03,extraction-09,test,extraction,Scan order: K193 > R193 > T193 > R193. Which ID occurs twice? Return only the code.,R193
+classification-09-03,classification-09,test,classification,Target 105. Actual 101. Is the absolute error at most 2? Reply only yes or no.,no
+structured-09-03,structured-09,test,structured,"Sensor Z93 reads 44. Alert if the reading exceeds 20. Return only a JSON object with keys sensor (string), reading (integer), alert (boolean).","{""alert"":true,""reading"":44,""sensor"":""Z93""}"
+arithmetic-09-04,arithmetic-09,test,arithmetic,"What is the arithmetic mean of 97, 113 and 105? Return only the integer.",105
+extraction-09-04,extraction-09,test,extraction,Scan order: T194 > K194 > R194 > K194. Which ID occurs twice? Return only the code.,K194
+classification-09-04,classification-09,test,classification,Target 105. Actual 108. Is the absolute error at most 2? Reply only yes or no.,no
+structured-09-04,structured-09,test,structured,"Sensor Z94 reads 4. Alert if the reading exceeds 20. Return only a JSON object with keys sensor (string), reading (integer), alert (boolean).","{""alert"":false,""reading"":4,""sensor"":""Z94""}"
+arithmetic-09-05,arithmetic-09,test,arithmetic,"What is the arithmetic mean of 30, 41 and 46? Return only the integer.",39
+extraction-09-05,extraction-09,test,extraction,Scan order: R195 > T195 > K195 > T195. Which ID occurs twice? Return only the code.,T195
+classification-09-05,classification-09,test,classification,Target 105. Actual 105. Is the absolute error at most 2? Reply only yes or no.,yes
+structured-09-05,structured-09,test,structured,"Sensor Z95 reads 11. Alert if the reading exceeds 20. Return only a JSON object with keys sensor (string), reading (integer), alert (boolean).","{""alert"":false,""reading"":11,""sensor"":""Z95""}"
+arithmetic-09-06,arithmetic-09,test,arithmetic,"What is the arithmetic mean of 46, 59 and 63? Return only the integer.",56
+extraction-09-06,extraction-09,test,extraction,Scan order: K196 > R196 > T196 > R196. Which ID occurs twice? Return only the code.,R196
+classification-09-06,classification-09,test,classification,Target 105. Actual 102. Is the absolute error at most 2? Reply only yes or no.,no
+structured-09-06,structured-09,test,structured,"Sensor Z96 reads 18. Alert if the reading exceeds 20. Return only a JSON object with keys sensor (string), reading (integer), alert (boolean).","{""alert"":false,""reading"":18,""sensor"":""Z96""}"
+arithmetic-09-07,arithmetic-09,test,arithmetic,"What is the arithmetic mean of 62, 77 and 80? Return only the integer.",73
+extraction-09-07,extraction-09,test,extraction,Scan order: T197 > K197 > R197 > K197. Which ID occurs twice? Return only the code.,K197
+classification-09-07,classification-09,test,classification,Target 105. Actual 109. Is the absolute error at most 2? Reply only yes or no.,no
+structured-09-07,structured-09,test,structured,"Sensor Z97 reads 25. Alert if the reading exceeds 20. Return only a JSON object with keys sensor (string), reading (integer), alert (boolean).","{""alert"":true,""reading"":25,""sensor"":""Z97""}"
+arithmetic-09-08,arithmetic-09,test,arithmetic,"What is the arithmetic mean of 78, 95 and 97? Return only the integer.",90
+extraction-09-08,extraction-09,test,extraction,Scan order: R198 > T198 > K198 > T198. Which ID occurs twice? Return only the code.,T198
+classification-09-08,classification-09,test,classification,Target 105. Actual 106. Is the absolute error at most 2? Reply only yes or no.,yes
+structured-09-08,structured-09,test,structured,"Sensor Z98 reads 32. Alert if the reading exceeds 20. Return only a JSON object with keys sensor (string), reading (integer), alert (boolean).","{""alert"":true,""reading"":32,""sensor"":""Z98""}"
+arithmetic-09-09,arithmetic-09,test,arithmetic,"What is the arithmetic mean of 94, 113 and 114? Return only the integer.",107
+extraction-09-09,extraction-09,test,extraction,Scan order: K199 > R199 > T199 > R199. Which ID occurs twice? Return only the code.,R199
+classification-09-09,classification-09,test,classification,Target 105. Actual 103. Is the absolute error at most 2? Reply only yes or no.,yes
+structured-09-09,structured-09,test,structured,"Sensor Z99 reads 39. Alert if the reading exceeds 20. Return only a JSON object with keys sensor (string), reading (integer), alert (boolean).","{""alert"":true,""reading"":39,""sensor"":""Z99""}"

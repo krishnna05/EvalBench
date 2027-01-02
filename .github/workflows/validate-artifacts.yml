@@ -27,6 +27,10 @@ jobs:
           python -m pip install -r requirements-data.txt
           python -m evalbench.pipelines.prompts
           python -m evalbench.pipelines.prompts --prepare
+      - name: Reproduce all benchmark prompts and prepare Parquet
+        run: |
+          python -m evalbench.pipelines.benchmark
+          python -m evalbench.pipelines.prompts --source benchmark-v2 --prepare
       - name: Check full Git history and public files
         run: python checks/audit.py
       - name: Reproduce synthetic evaluation snapshot offline

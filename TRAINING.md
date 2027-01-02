@@ -14,6 +14,8 @@ The fixture generates 420 distinct artificial prompts and outcomes. It exercises
 
 ## Private observations
 
+[Benchmark v2](data/sample/BENCHMARK.md) permits private training on measured observations. Its fourth task adds a structured-output indicator to the feature vector. Rebuild previous experiments with a new experiment ID before comparing results. Old six-feature bundles will fail the feature check. The synthetic training exercise now uses generator `exercise-v3`.
+
 Only use separately authorized collection data. After review, record `allow_training = true` for a new versioned source in the local source register before staging. Follow [the dataset guide](data/sample/DATASET.md) to validate the source, collect approved runs and stage a private snapshot. Keep the raw databases available for verification. Never grant training permission to the pilot.
 
 ```sh
